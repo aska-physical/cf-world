@@ -1,0 +1,740 @@
+{
+ "isotropy": {
+  "exactly_isotropic": true,
+  "C11": 0.17437206,
+  "C12": 0.076175836,
+  "C44": 0.049098111,
+  "zener_ratio": 1.0,
+  "E": 0.12805151,
+  "beta": 0.36232318,
+  "beta_closed_form": "(27 + 20 sqrt2 - sqrt(1489 + 1052 sqrt2)) / 2",
+  "beta_minimal_polynomial": "b^4 - 54 b^3 - 51 b^2 + 20 b + 2",
+  "link_area_ratio": "2 sqrt2"
+ },
+ "zener_ratio_at_beta_half": 1.2304474,
+ "shortening": {
+  "max_any_direction": 2.1864221,
+  "max_any_direction_scope": "closed state of the cited fold only; see fold_paths for a closed state that beats it",
+  "volume_ratio": 3.3165825,
+  "best_by_direction_class": {
+   "[0, 0, 1]": {
+    "direction": [
+     -1,
+     0,
+     0
+    ],
+    "shortening": 1.3938469
+   },
+   "[0, 1, 1]": {
+    "direction": [
+     0,
+     -1,
+     -1
+    ],
+    "shortening": 1.9711971
+   },
+   "[1, 1, 1]": {
+    "direction": [
+     -1,
+     1,
+     1
+    ],
+    "shortening": 2.0907703
+   },
+   "[0, 1, 2]": {
+    "direction": [
+     0,
+     -2,
+     -1
+    ],
+    "shortening": 1.7994485
+   },
+   "[1, 1, 2]": {
+    "direction": [
+     -1,
+     1,
+     2
+    ],
+    "shortening": 1.9711971
+   },
+   "[1, 2, 2]": {
+    "direction": [
+     -1,
+     2,
+     2
+    ],
+    "shortening": 2.1837383
+   }
+  },
+  "wrong_hand": {
+   "[0,1,-1]": 1.1380712,
+   "[1,2,2]": 1.6615757
+  },
+  "fold_curves_every_5_percent": {
+   "[1,0,0]": [
+    1.0,
+    1.0007488,
+    1.0030008,
+    1.0067724,
+    1.0120915,
+    1.0189979,
+    1.0275438,
+    1.0377951,
+    1.0498322,
+    1.0637519,
+    1.0796691,
+    1.0977195,
+    1.118062,
+    1.1408826,
+    1.1663985,
+    1.1948636,
+    1.2265749,
+    1.2618808,
+    1.3011909,
+    1.3449886,
+    1.3938469
+   ],
+   "[0,1,1]": [
+    1.0,
+    1.0242921,
+    1.0512029,
+    1.0807921,
+    1.1131108,
+    1.1481967,
+    1.1860689,
+    1.2267226,
+    1.2701247,
+    1.3162103,
+    1.3648821,
+    1.4160129,
+    1.4694533,
+    1.5250447,
+    1.5826398,
+    1.6421284,
+    1.7034711,
+    1.7667354,
+    1.832137,
+    1.9000797,
+    1.9711971
+   ],
+   "[-1,1,1]": [
+    1.0,
+    1.0166304,
+    1.0359241,
+    1.0580072,
+    1.0830256,
+    1.1111456,
+    1.142555,
+    1.1774635,
+    1.2161034,
+    1.2587306,
+    1.3056252,
+    1.3570919,
+    1.4134612,
+    1.4750902,
+    1.5423639,
+    1.6156985,
+    1.6955448,
+    1.7823949,
+    1.876793,
+    1.9793507,
+    2.0907703
+   ],
+   "[-1,2,2]": [
+    1.0,
+    1.0218441,
+    1.0465695,
+    1.0743202,
+    1.1052553,
+    1.1395465,
+    1.1773775,
+    1.2189405,
+    1.2644338,
+    1.3140579,
+    1.3680115,
+    1.4264868,
+    1.4896654,
+    1.5577154,
+    1.6307905,
+    1.7090326,
+    1.7925808,
+    1.881588,
+    1.9762471,
+    2.0768298,
+    2.1837383
+   ],
+   "best line": [
+    1.0,
+    1.0242987,
+    1.0512603,
+    1.081003,
+    1.1136558,
+    1.1493578,
+    1.1882586,
+    1.2305175,
+    1.2763036,
+    1.3257968,
+    1.3791882,
+    1.4366822,
+    1.4984999,
+    1.564883,
+    1.6361005,
+    1.712458,
+    1.7943091,
+    1.8820716,
+    1.9762471,
+    2.0774468,
+    2.1864221
+   ]
+  }
+ },
+ "fold_paths": {
+  "cited_fold_longest_cable_over_open": 1.1316525,
+  "cited_fold_longest_cable_closed_form": "(1 + sqrt3) / (1 + sqrt2), at tan(theta) = 1/sqrt2, 2 of 12 cables per cell",
+  "slack_path_longest_cable_over_open": 1.0,
+  "shortening_after_each_leg": {
+   "[1,0,0]": [
+    1.3938469,
+    1.3938469,
+    1.0986841
+   ],
+   "[0,1,1]": [
+    1.3938469,
+    1.9711971,
+    1.9711971
+   ],
+   "[-1,1,1]": [
+    1.3938469,
+    2.0907703,
+    2.2268973
+   ],
+   "[-1,2,2]": [
+    1.3938469,
+    2.1837383,
+    2.5256372
+   ]
+  },
+  "best_line_after_each_leg": [
+   1.3938469,
+   2.1864221,
+   2.5314238
+  ]
+ },
+ "stowed_square": {
+  "[1,0,0]": {
+   "side_1": 0.70740433,
+   "side_2": 0.70740433,
+   "corner_angle_deg": 122.87835,
+   "area": 0.420266,
+   "longest_diagonal": 1.2426407,
+   "end_slant_per_width": 0.23914631
+  },
+  "[0,1,1]": {
+   "side_1": 0.67640791,
+   "side_2": 0.87867966,
+   "corner_angle_deg": 90.0,
+   "area": 0.59434587,
+   "longest_diagonal": 1.1088758,
+   "end_slant_per_width": 0.23914631
+  },
+  "[-1,1,1]": {
+   "side_1": 0.87867966,
+   "side_2": 0.71743894,
+   "corner_angle_deg": 90.0,
+   "area": 0.630399,
+   "longest_diagonal": 1.1343706,
+   "end_slant_per_width": 0.16910198
+  },
+  "[-1,2,2]": {
+   "side_1": 0.81657491,
+   "side_2": 0.81657491,
+   "corner_angle_deg": 99.08472,
+   "area": 0.65843028,
+   "longest_diagonal": 1.2426407,
+   "end_slant_per_width": 0.041630029
+  }
+ },
+ "sections": {
+  "100-2x2": {
+   "axis": "[1,0,0]",
+   "columns": 4,
+   "bay_length": 1.0,
+   "width_1": 1.5857864,
+   "width_2": 1.5857864,
+   "width": 1.5857864,
+   "mass_per_length": 2.8442955,
+   "EI_weak": 0.10633978,
+   "EI_strong": 0.10633978,
+   "EI_1": 0.10633978,
+   "EI_2": 0.10633978,
+   "GJ": 0.049098111,
+   "shape_factor": 0.014867284,
+   "twist_factor": 0.0068643698,
+   "cables_per_length": 20.0,
+   "free_motions_per_bay_pattern": 10,
+   "uniform_shortening_min_over_max_cable_tension": 0.95589791,
+   "strut_compression_per_min_cable_tension": {
+    "edge": 1.0461368,
+    "link": 4.3731353
+   }
+  },
+  "100-3x3": {
+   "axis": "[1,0,0]",
+   "columns": 9,
+   "bay_length": 1.0,
+   "width_1": 2.5857864,
+   "width_2": 2.5857864,
+   "width": 2.5857864,
+   "mass_per_length": 7.2099765,
+   "EI_weak": 0.66848387,
+   "EI_strong": 0.66848387,
+   "EI_1": 0.66848387,
+   "EI_2": 0.66848387,
+   "GJ": 0.39278489,
+   "shape_factor": 0.013866657,
+   "twist_factor": 0.008147711,
+   "cables_per_length": 64.0,
+   "free_motions_per_bay_pattern": 12,
+   "uniform_shortening_min_over_max_cable_tension": 0.8937513,
+   "strut_compression_per_min_cable_tension": {
+    "edge": 1.2230433,
+    "link": 5.8730469
+   }
+  },
+  "011-2x3": {
+   "axis": "[0,1,1]",
+   "columns": 6,
+   "bay_length": 1.4142136,
+   "width_1": 1.5857864,
+   "width_2": 1.8284271,
+   "width": 1.8284271,
+   "mass_per_length": 2.9922053,
+   "EI_weak": 0.11758594,
+   "EI_strong": 0.15674023,
+   "EI_1": 0.11758594,
+   "EI_2": 0.15674023,
+   "GJ": 0.026560258,
+   "shape_factor": 0.011754623,
+   "twist_factor": 0.0026551288,
+   "cables_per_length": 22.627417,
+   "free_motions_per_bay_pattern": 12,
+   "uniform_shortening_min_over_max_cable_tension": 0.2463369,
+   "strut_compression_per_min_cable_tension": {
+    "edge": 4.0594811,
+    "link": 15.781102
+   }
+  },
+  "011-3x4": {
+   "axis": "[0,1,1]",
+   "columns": 12,
+   "bay_length": 1.4142136,
+   "width_1": 2.5857864,
+   "width_2": 2.5355339,
+   "width": 2.5857864,
+   "mass_per_length": 6.6419051,
+   "EI_weak": 0.58050746,
+   "EI_strong": 0.64959106,
+   "EI_1": 0.64959106,
+   "EI_2": 0.58050746,
+   "GJ": 0.19316833,
+   "shape_factor": 0.013071633,
+   "twist_factor": 0.0043496864,
+   "cables_per_length": 59.39697,
+   "free_motions_per_bay_pattern": 14,
+   "uniform_shortening_min_over_max_cable_tension": 0.35724949,
+   "strut_compression_per_min_cable_tension": {
+    "edge": 3.9434456,
+    "link": 12.922023
+   }
+  },
+  "111-14": {
+   "axis": "[-1,1,1]",
+   "columns": 14,
+   "bay_length": 1.7320508,
+   "width_1": 2.5355339,
+   "width_2": 2.9277824,
+   "width": 2.9277824,
+   "mass_per_length": 6.1387545,
+   "EI_weak": 0.22506676,
+   "EI_strong": 0.23961476,
+   "EI_1": 0.22506676,
+   "EI_2": 0.23961476,
+   "GJ": 0.27669838,
+   "shape_factor": 0.0042771405,
+   "twist_factor": 0.0052583413,
+   "cables_per_length": 54.270925,
+   "free_motions_per_bay_pattern": 10,
+   "uniform_shortening_min_over_max_cable_tension": 0.17343732,
+   "strut_compression_per_min_cable_tension": {
+    "edge": 8.8818552,
+    "link": 30.184551
+   }
+  },
+  "122-12": {
+   "axis": "[-1,2,2]",
+   "columns": 12,
+   "bay_length": 3.0,
+   "width_1": 2.057191,
+   "width_2": 2.057191,
+   "width": 2.057191,
+   "mass_per_length": 2.6993547,
+   "EI_weak": 0.040713743,
+   "EI_strong": 0.063769186,
+   "EI_1": 0.052241464,
+   "EI_2": 0.052241464,
+   "GJ": 0.046339457,
+   "shape_factor": 0.0035639521,
+   "twist_factor": 0.0040564093,
+   "cables_per_length": 21.333333,
+   "free_motions_per_bay_pattern": 14,
+   "uniform_shortening_min_over_max_cable_tension": -0.084666891,
+   "strut_compression_per_min_cable_tension": null
+  },
+  "122-22": {
+   "axis": "[-1,2,2]",
+   "columns": 22,
+   "bay_length": 3.0,
+   "width_1": 2.7238576,
+   "width_2": 2.7238576,
+   "width": 2.7238576,
+   "mass_per_length": 5.4504407,
+   "EI_weak": 0.21400465,
+   "EI_strong": 0.2631956,
+   "EI_1": 0.23860012,
+   "EI_2": 0.23860012,
+   "GJ": 0.22030663,
+   "shape_factor": 0.0052920359,
+   "twist_factor": 0.005447875,
+   "cables_per_length": 49.333333,
+   "free_motions_per_bay_pattern": 14,
+   "uniform_shortening_min_over_max_cable_tension": 0.049815124,
+   "strut_compression_per_min_cable_tension": {
+    "edge": 28.226732,
+    "link": 101.08874
+   }
+  },
+  "122-27": {
+   "axis": "[-1,2,2]",
+   "columns": 27,
+   "bay_length": 3.0,
+   "width_1": 3.057191,
+   "width_2": 3.057191,
+   "width": 3.057191,
+   "mass_per_length": 6.9433122,
+   "EI_weak": 0.37467824,
+   "EI_strong": 0.45033324,
+   "EI_1": 0.41250574,
+   "EI_2": 0.41250574,
+   "GJ": 0.37525266,
+   "shape_factor": 0.0057735993,
+   "twist_factor": 0.0057824509,
+   "cables_per_length": 65.333333,
+   "free_motions_per_bay_pattern": 14,
+   "uniform_shortening_min_over_max_cable_tension": 0.086693184,
+   "strut_compression_per_min_cable_tension": {
+    "edge": 13.221811,
+    "link": 53.622324
+   }
+  }
+ },
+ "rejected_hollow_sections": {
+  "100-3x3 hollow": {
+   "shape_factor": 0.017276609,
+   "one_way_columns": [
+    {
+     "column": [
+      0,
+      1
+     ],
+     "move": [
+      -1,
+      0,
+      0
+     ],
+     "cables_lengthened": 4
+    },
+    {
+     "column": [
+      1,
+      0
+     ],
+     "move": [
+      0,
+      -1,
+      0
+     ],
+     "cables_lengthened": 4
+    },
+    {
+     "column": [
+      1,
+      2
+     ],
+     "move": [
+      0,
+      1,
+      0
+     ],
+     "cables_lengthened": 4
+    },
+    {
+     "column": [
+      2,
+      1
+     ],
+     "move": [
+      1,
+      0,
+      0
+     ],
+     "cables_lengthened": 4
+    }
+   ]
+  },
+  "011-3x4 hollow": {
+   "shape_factor": 0.017654717,
+   "one_way_columns": [
+    {
+     "column": [
+      0,
+      1
+     ],
+     "move": [
+      -1,
+      0,
+      0
+     ],
+     "cables_lengthened": 4
+    },
+    {
+     "column": [
+      0,
+      2
+     ],
+     "move": [
+      -1,
+      0,
+      0
+     ],
+     "cables_lengthened": 4
+    },
+    {
+     "column": [
+      1,
+      0
+     ],
+     "move": [
+      0,
+      -1,
+      0
+     ],
+     "cables_lengthened": 8
+    },
+    {
+     "column": [
+      1,
+      3
+     ],
+     "move": [
+      0,
+      1,
+      0
+     ],
+     "cables_lengthened": 8
+    },
+    {
+     "column": [
+      2,
+      1
+     ],
+     "move": [
+      1,
+      0,
+      0
+     ],
+     "cables_lengthened": 4
+    },
+    {
+     "column": [
+      2,
+      2
+     ],
+     "move": [
+      1,
+      0,
+      0
+     ],
+     "cables_lengthened": 4
+    }
+   ]
+  },
+  "122-23 trimmed": {
+   "shape_factor": 0.0064971387,
+   "one_way_columns": [
+    {
+     "column": [
+      -4,
+      -4
+     ],
+     "move": [
+      -1,
+      0,
+      0
+     ],
+     "cables_lengthened": 8
+    },
+    {
+     "column": [
+      4,
+      4
+     ],
+     "move": [
+      1,
+      0,
+      0
+     ],
+     "cables_lengthened": 8
+    }
+   ]
+  }
+ },
+ "boom_5m_equal_width_equal_mass": {
+  "100-2x2": {
+   "outer_width_m": 0.1982233,
+   "mass_kg": 9.9994763,
+   "cell_mm": 125.0,
+   "relative_density": 0.025,
+   "EI_kNm2": 365.02376,
+   "EI_ratio": 1.0,
+   "GJ_ratio": 1.0,
+   "stowed_length_m": 3.5871947,
+   "stowed_length_with_slanted_ends_m": 3.634599,
+   "stowed_diagonal_of_scaled_square_mm": 246.32034,
+   "width_factor_to_match_EI_at_equal_mass": 1.0,
+   "cells": 160.0,
+   "edge_strut_length_mm": 51.776695,
+   "edge_strut_area_mm2": 30.438724
+  },
+  "100-3x3": {
+   "outer_width_m": 0.1982233,
+   "mass_kg": 9.9994763,
+   "cell_mm": 76.658807,
+   "relative_density": 0.026222662,
+   "EI_kNm2": 340.45621,
+   "EI_ratio": 0.93269603,
+   "GJ_ratio": 1.1869569,
+   "stowed_length_m": 3.5871947,
+   "stowed_length_with_slanted_ends_m": 3.634599,
+   "stowed_diagonal_of_scaled_square_mm": 246.32034,
+   "width_factor_to_match_EI_at_equal_mass": 1.0354519,
+   "cells": 587.0167,
+   "edge_strut_length_mm": 31.753118,
+   "edge_strut_area_mm2": 12.007907
+  },
+  "011-2x3": {
+   "outer_width_m": 0.1982233,
+   "mass_kg": 9.9994763,
+   "cell_mm": 108.41193,
+   "relative_density": 0.031592882,
+   "EI_kNm2": 288.60123,
+   "EI_ratio": 0.79063684,
+   "GJ_ratio": 0.38679863,
+   "stowed_length_m": 2.5365297,
+   "stowed_length_with_slanted_ends_m": 2.5839341,
+   "stowed_diagonal_of_scaled_square_mm": 219.80503,
+   "width_factor_to_match_EI_at_equal_mass": 1.1246347,
+   "cells": 195.67223,
+   "edge_strut_length_mm": 44.90569,
+   "edge_strut_area_mm2": 28.934086
+  },
+  "011-3x4": {
+   "outer_width_m": 0.1982233,
+   "mass_kg": 9.9994763,
+   "cell_mm": 76.658807,
+   "relative_density": 0.028465444,
+   "EI_kNm2": 320.93665,
+   "EI_ratio": 0.87922126,
+   "GJ_ratio": 0.63366144,
+   "stowed_length_m": 2.5365297,
+   "stowed_length_with_slanted_ends_m": 2.5839341,
+   "stowed_diagonal_of_scaled_square_mm": 219.80503,
+   "width_factor_to_match_EI_at_equal_mass": 1.0664756,
+   "cells": 553.44465,
+   "edge_strut_length_mm": 31.753118,
+   "edge_strut_area_mm2": 13.034923
+  },
+  "111-14": {
+   "outer_width_m": 0.1982233,
+   "mass_kg": 9.9994763,
+   "cell_mm": 67.704248,
+   "relative_density": 0.039484136,
+   "EI_kNm2": 105.01298,
+   "EI_ratio": 0.28768808,
+   "GJ_ratio": 0.76603409,
+   "stowed_length_m": 2.3914631,
+   "stowed_length_with_slanted_ends_m": 2.4249831,
+   "stowed_diagonal_of_scaled_square_mm": 224.85868,
+   "width_factor_to_match_EI_at_equal_mass": 1.8643999,
+   "cells": 596.92737,
+   "edge_strut_length_mm": 28.044018,
+   "edge_strut_area_mm2": 14.103305
+  },
+  "122-12": {
+   "outer_width_m": 0.1982233,
+   "mass_kg": 9.9994763,
+   "cell_mm": 96.356298,
+   "relative_density": 0.04433172,
+   "EI_kNm2": 87.502678,
+   "EI_ratio": 0.23971776,
+   "GJ_ratio": 0.59093688,
+   "stowed_length_m": 2.2896516,
+   "stowed_length_with_slanted_ends_m": 2.2979037,
+   "stowed_diagonal_of_scaled_square_mm": 246.32034,
+   "width_factor_to_match_EI_at_equal_mass": 2.0424428,
+   "cells": 207.56298,
+   "edge_strut_length_mm": 39.912085,
+   "edge_strut_area_mm2": 32.073119
+  },
+  "122-22": {
+   "outer_width_m": 0.1982233,
+   "mass_kg": 9.9994763,
+   "cell_mm": 72.773005,
+   "relative_density": 0.038491294,
+   "EI_kNm2": 129.93084,
+   "EI_ratio": 0.35595175,
+   "GJ_ratio": 0.79364533,
+   "stowed_length_m": 2.2896516,
+   "stowed_length_with_slanted_ends_m": 2.2979037,
+   "stowed_diagonal_of_scaled_square_mm": 246.32034,
+   "width_factor_to_match_EI_at_equal_mass": 1.6761174,
+   "cells": 503.84984,
+   "edge_strut_length_mm": 30.143566,
+   "edge_strut_area_mm2": 15.884353
+  },
+  "122-27": {
+   "outer_width_m": 0.1982233,
+   "mass_kg": 9.9994763,
+   "cell_mm": 64.838379,
+   "relative_density": 0.038063065,
+   "EI_kNm2": 141.75426,
+   "EI_ratio": 0.38834256,
+   "GJ_ratio": 0.84238627,
+   "stowed_length_m": 2.2896516,
+   "stowed_length_with_slanted_ends_m": 2.2979037,
+   "stowed_diagonal_of_scaled_square_mm": 246.32034,
+   "width_factor_to_match_EI_at_equal_mass": 1.604695,
+   "cells": 694.03339,
+   "edge_strut_length_mm": 26.856936,
+   "edge_strut_area_mm2": 12.469081
+  }
+ },
+ "must_fail_controls": {
+  "volume ratio used as length": "3.3166 exceeds the most any line can shorten in this fold, 2.18642",
+  "direction claiming more than the bound": "2.19 exceeds the most any line can shorten in this fold, 2.18642",
+  "wrong-handed diagonal": "direction (0, 1, -1) shortens 1.13807x, not 1.9712x",
+  "beta = 1/2 called isotropic": "not isotropic: Zener ratio 1.230447",
+  "hollow [100] section called tensionable": "4 columns are pulled one way only, e.g. [{'column': [0, 1], 'move': [-1, 0, 0], 'cables_lengthened': 4}]",
+  "cited fold said to leave every cable slack": "a cable must stretch to 1.132 of its open length",
+  "one-cell mast called stiff": "section has a zero-stiffness mode"
+ }
+}

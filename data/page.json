@@ -1,0 +1,457 @@
+{
+ "about": "Fixed figures printed on the page and where each comes from. Checked by tests/check_page.py. Figures that move with a slider are computed by js/models.js and checked by tests/test_models.js.",
+ "figures": [
+  {
+   "text": "22.3%",
+   "source": 22.33,
+   "note": "6 balls per cell of radius 1/sqrt2, open lattice; tests/test_models.js"
+  },
+  {
+   "text": "The limit is 74.05%",
+   "source": "fold.end",
+   "times": 100
+  },
+  {
+   "text": "length, not 72%",
+   "source": 71.744,
+   "note": "1/1.39385, tests/test_models.js"
+  },
+  {
+   "text": "13.2% longer",
+   "source": "research/turn-first/direct_path.json:result/stretch_needed_percent"
+  },
+  {
+   "text": "13.2% stretch",
+   "source": "research/turn-first/direct_path.json:result/stretch_needed_percent"
+  },
+  {
+   "text": "breaks at about 2%",
+   "source": "research/turn-first/direct_path.json:result/fiber_failure_strain_percent_T1100G_datasheet"
+  },
+  {
+   "text": "3.59 m",
+   "source": "mast.stowed_length"
+  },
+  {
+   "text": "10.0 kg",
+   "source": "mast.mass"
+  },
+  {
+   "text": "365 kN·m²",
+   "source": "mast.EI",
+   "times": 0.001
+  },
+  {
+   "text": "5.7 mm",
+   "source": "mast.tip"
+  },
+  {
+   "text": "36 kN",
+   "source": "mast.buckling"
+  },
+  {
+   "text": "5.5 Hz",
+   "source": "mast.freq"
+  },
+  {
+   "text": "about 3% more mass",
+   "source": "mast.fix_four_struts"
+  },
+  {
+   "text": "2 per bay against 0",
+   "source": "mast.mechanisms"
+  },
+  {
+   "text": "'4.8%'",
+   "source": 4.833,
+   "note": "2.9 m canister over 60 m, NTRS 20000053500"
+  },
+  {
+   "text": "average, against a limit of 1.276",
+   "source": "research/sleeved-anchor/certificate.json:limits/20/steel_trilinear",
+   "loose": 1.2,
+   "at": 0
+  },
+  {
+   "text": "'196 kN'",
+   "source": 195.76,
+   "note": "value text of truss.big_dowel"
+  },
+  {
+   "text": "'110 kN'",
+   "source": 110.23,
+   "note": "value text of truss.big_dowel"
+  },
+  {
+   "text": "loses 44%",
+   "source": "truss.big_dowel"
+  },
+  {
+   "text": "128 kN against 27 kN",
+   "source": "truss.bare_dowels_end"
+  },
+  {
+   "text": "1.70 against 1.02",
+   "source": "truss.first_row"
+  },
+  {
+   "text": "3.38 ksi against 2.40",
+   "source": "str.service_concrete"
+  },
+  {
+   "text": "14.8×",
+   "source": "imp.thin_error"
+  },
+  {
+   "text": "76% less concrete",
+   "source": "floor.concrete"
+  },
+  {
+   "text": "passes at 80%",
+   "source": "floor.collar_concentric",
+   "times": 100
+  },
+  {
+   "text": "fails at 107%",
+   "source": "floor.collar_pattern",
+   "times": 100
+  },
+  {
+   "text": "107% of capacity",
+   "source": "floor.collar_pattern",
+   "times": 100
+  },
+  {
+   "text": "0.92 mW in total",
+   "source": "vent.hybrid"
+  },
+  {
+   "text": "2.2 Pa",
+   "source": "vent.dp"
+  },
+  {
+   "text": "0.05 mW",
+   "source": "vent.pvdf"
+  },
+  {
+   "text": "0.048 mW",
+   "source": "vent.pvdf"
+  },
+  {
+   "text": "The anchor is 2 m long",
+   "source": "research/sleeved-anchor/certificate.json:slip/20/zone_length_mm",
+   "times": 0.001
+  },
+  {
+   "text": "about 2%'",
+   "source": "research/turn-first/direct_path.json:result/fiber_failure_strain_percent_T1100G_datasheet"
+  },
+  {
+   "text": "every octahedron together by 60°",
+   "source": "research/turn-first/turn_first.json:result/turn_degrees"
+  },
+  {
+   "text": "18 to none",
+   "source": "research/turn-first/hinges.json:loose_motions/2x2x5/ball_joints_and_cables"
+  },
+  {
+   "text": "each link swings 90°",
+   "source": 90,
+   "note": "angle between e_i and row i of (0,-1,-1), (1,0,-1), (1,-1,0); tests/test_models.js moves the links"
+  },
+  {
+   "text": "'72%'",
+   "source": 71.744,
+   "note": "1/1.39385, tests/test_models.js"
+  },
+  {
+   "text": "'under 1%'",
+   "source": 1,
+   "note": "JPL ST8 paper AIAA 2005-18840, SAILMAST"
+  },
+  {
+   "text": "'under 7%'",
+   "source": 7,
+   "note": "Northrop Grumman deployables page, FAST Mast"
+  },
+  {
+   "text": "mast, 60 m,",
+   "source": 60,
+   "note": "NTRS 20000053500"
+  },
+  {
+   "text": "SAILMAST, 7 m ground test",
+   "source": 7,
+   "note": "SAILMAST ground test article, see claims in the JPL paper and its follow-up"
+  },
+  {
+   "text": "strength of 350 MPa",
+   "source": "mast.k13_kink"
+  },
+  {
+   "text": "struts are about 52 mm",
+   "source": 51.8,
+   "note": "125 mm cell over 1+sqrt2"
+  },
+  {
+   "text": "Lengths of about 52 mm",
+   "source": 51.8,
+   "note": "125 mm cell over 1+sqrt2"
+  },
+  {
+   "text": "about 1.4 kN/mm",
+   "source": 1.41,
+   "note": "M8 rod in shear, 0.71 mm/kN, Table C13 of ETA 17/0694"
+  },
+  {
+   "text": "to 17 kN/mm",
+   "source": 16.7,
+   "note": "M8 rod in shear, 0.06 mm/kN, Table C18 of ETA-20/0541"
+  },
+  {
+   "text": "radius of 28.4 mm",
+   "source": 28.436,
+   "note": "research/cured-shape/cured_shape.py"
+  },
+  {
+   "text": "about 0.35% strain",
+   "source": 0.3534,
+   "note": "0.083 sqrt(fc/(n Ef tf)) for the glued case in cfrp-truss: 17.24% of 2.05%"
+  },
+  {
+   "text": "'19%'",
+   "source": 18.6,
+   "note": "0.3534% over 1.9%, which is 0.95 times the 2.0% data sheet strain"
+  },
+  {
+   "text": "'47%'",
+   "source": 46.8,
+   "note": "bar strain 0.0089 over 1.9%"
+  },
+  {
+   "text": "stressed to 4.1 MPa",
+   "source": 4.07,
+   "note": "claim truss.nsm240, shear-flow check in cfrp-truss"
+  },
+  {
+   "text": "a cap of 2.7",
+   "source": 2.66,
+   "note": "claim truss.nsm240"
+  },
+  {
+   "text": "assumed: 75 MPa",
+   "source": 75,
+   "note": "declared input in cfrp-truss pull request 8"
+  },
+  {
+   "text": "about 0.001 kip-ft",
+   "source": 0.001,
+   "note": "BOX in js/models.js, tests/test_models.js"
+  },
+  {
+   "text": "a 310 mm post-tensioned",
+   "source": 310,
+   "note": "funi-floors README, compared slab"
+  },
+  {
+   "text": "a 4 mm stop. Piezo",
+   "source": 4,
+   "note": "declared input in venturi-collars"
+  },
+  {
+   "text": "total at 4 m/s",
+   "source": 4,
+   "note": "declared input in venturi-collars"
+  },
+  {
+   "text": "says 17.5 times",
+   "source": "frame.wall_u"
+  },
+  {
+   "text": "span/187",
+   "source": 187,
+   "note": "claim frame.roof_live, 128.18 mm"
+  },
+  {
+   "text": "against 0.080",
+   "source": 0.08,
+   "note": "claim vent.pvdf, power a sensor needs"
+  },
+  {
+   "text": "allows ±10% with",
+   "source": 10,
+   "note": "sleeved-anchor README, the 'good' tolerance set"
+  },
+  {
+   "text": "about 97% of it",
+   "source": 96.97,
+   "note": "1 minus 0.028 of 0.924 mW, velocity table in the venturi-collars README"
+  },
+  {
+   "text": "breaking strain taken as 1.9%",
+   "source": 1.9,
+   "note": "0.95 times the 2.0% data sheet strain of T1100G"
+  },
+  {
+   "text": "stows at 51% of its length",
+   "source": 50.73,
+   "note": "1/1.97120, tests/test_models.js"
+  },
+  {
+   "text": "'51%'",
+   "source": 50.73,
+   "note": "1/1.97120, tests/test_models.js"
+  },
+  {
+   "text": "stows in 2.54 m",
+   "source": "research/turned-mast/certificate.json:boom_5m_equal_width_equal_mass/011-3x4/stowed_length_m"
+  },
+  {
+   "text": "instead of 3.59",
+   "source": "research/turned-mast/certificate.json:boom_5m_equal_width_equal_mass/100-2x2/stowed_length_m"
+  },
+  {
+   "text": "88% of its bending stiffness",
+   "source": "research/turned-mast/certificate.json:boom_5m_equal_width_equal_mass/011-3x4/EI_ratio",
+   "times": 100
+  },
+  {
+   "text": "keeps 79%",
+   "source": "research/turned-mast/certificate.json:boom_5m_equal_width_equal_mass/011-2x3/EI_ratio",
+   "times": 100
+  },
+  {
+   "text": "where 63% of the stiffness",
+   "source": "research/turned-mast/certificate.json:boom_5m_equal_width_equal_mass/011-3x4/GJ_ratio",
+   "times": 100
+  },
+  {
+   "text": "steeper cut stows at 46%",
+   "source": 45.794,
+   "note": "1/2.18374, tests/test_models.js"
+  },
+  {
+   "text": "only 39% of the bending",
+   "source": "research/turned-mast/certificate.json:boom_5m_equal_width_equal_mass/122-27/EI_ratio",
+   "times": 100
+  },
+  {
+   "text": "critical side of 35 mm",
+   "source": 35,
+   "note": "NASA CR-163993"
+  },
+  {
+   "text": "method gives 34.7",
+   "source": 34.7,
+   "note": "research/cured-shape/cured_shape.py"
+  },
+  {
+   "text": "side of about 52 mm",
+   "source": 51.9,
+   "note": "research/cured-shape/cured_shape.py"
+  },
+  {
+   "text": "and 150 mm, so they",
+   "source": 150,
+   "note": "plate sizes in NASA CR-163993"
+  },
+  {
+   "text": "It needs 296 mm",
+   "source": "floor.duct_clearance"
+  },
+  {
+   "text": "a 1.51 m stowed boom",
+   "source": 1.51,
+   "note": "main README of cfrp-masts, superseded by its pull request 9"
+  },
+  {
+   "text": "about 4.2 times the pretension",
+   "source": 4.19,
+   "note": "peak cable compression 285.6 N over 68.2 N, research/turned-mast/finite_section.py"
+  },
+  {
+   "text": "need 7.8 times the pretension",
+   "source": 7.81,
+   "note": "532.7 N over 68.2 N, research/turned-mast/finite_section.py"
+  },
+  {
+   "text": "3.5 times as many cells",
+   "source": 3.459,
+   "note": "553.4 cells over 160, research/turned-mast/certificate.json"
+  },
+  {
+   "text": "extra give hold at 1.22 times",
+   "source": "research/sleeved-anchor/certificate.json:tolerance/all_together_gap0.05_mismatch_plus_or_minus_200ue/20_good_spare0.2/any_k"
+  },
+  {
+   "text": "first row moves 5.6 mm",
+   "source": "research/sleeved-anchor/certificate.json:ungraded_springs/graded_for_comparison/20_spare0.2/first_row_travel_mm"
+  },
+  {
+   "text": "differ by 1.2 to 1.6%",
+   "source": 1.2,
+   "note": "sleeved-anchor README, dowel scatter that uses up the 16-dowel allowance"
+  },
+  {
+   "text": "to 1.6%, the margin",
+   "source": "research/sleeved-anchor/certificate.json:tolerance/largest_single_tolerance/16/100.00/dowel_pct"
+  },
+  {
+   "text": "every dowel needs 0.4 mm/kN",
+   "source": 0.4,
+   "note": "sleeved-anchor README, bending cracked plus all tolerances, 1.267 against 1.276"
+  },
+  {
+   "text": "leaves about 1.6 m at full force",
+   "source": 1.64,
+   "note": "5.6 m chord less two 1.98 m zones, sleeved-anchor README"
+  },
+  {
+   "text": "up to 55.9 mm off center",
+   "source": 55.86,
+   "note": "funi-floors pull request 11, unloaded side; middle third is 115/6 = 19.2 mm"
+  },
+  {
+   "text": "film supplies 85% of",
+   "source": 85.1,
+   "note": "claim vent.hybrid; data/check_ledger.py"
+  }
+ ],
+ "inputs": [
+  "100% along the cube edge",
+  "2 × 2 × 5 cells",
+  "The 5 m boom",
+  "recut the 5 m boom",
+  "bonded 8 mm anchor rods",
+  "turn it 15°",
+  "0.125 mm each, cooled 150 K",
+  "240 mm² of T1100G on a 300 × 600 mm beam in 35 MPa concrete",
+  "twelve at 45° in a 300 mm wide beam",
+  "uses 8 mm steel bolts",
+  "a 45° carbon grid",
+  "'8 mm dowels'",
+  "'16 mm dowels'",
+  "with 5 kg on the tip",
+  "Switched to 8 mm steel bolts",
+  "Bonded 8 mm steel bolts at 45°",
+  "from 1 to 6 m/s",
+  "reaches a 4 mm stop",
+  "100% cut at 45°",
+  "Eight cells of 125 mm each",
+  "Cut the mast at 45°",
+  "so the 45° cut has a price",
+  "The 45° cut is held",
+  "What the 45° cut costs",
+  "At 45° it stows",
+  "'Ours, cut at 45°'",
+  "A 45 mm plate would",
+  "2 mm laminate from the thick-body",
+  "corners of a 25 mm square",
+  "a 200 mm duct",
+  "through the 60° turn",
+  "Add 0.2 mm/kN of extra give",
+  "sleeves and 0.2 mm/kN of extra give",
+  "dowels ±10%, sleeves ±5%, strip ±2%, 0.05 mm of slack, and 200 microstrain of concrete movement",
+  "on our 6 m beam"
+ ]
+}

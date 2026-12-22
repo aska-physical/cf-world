@@ -1,0 +1,1862 @@
+{
+ "schema": "cf-world.sleeved-anchor.v1",
+ "evidence": "calculation only; nothing here has been built or tested",
+ "inputs": {
+  "P_ult_kN": "3609/20",
+  "P_sus_kN": "15037/100",
+  "EA_kN": "46992",
+  "pitch_mm": "220",
+  "across": 2,
+  "unit_row_mm_per_kN": "5/1068",
+  "unit_dowel_mm_per_kN": "5/534",
+  "k_low_kN_per_mm": "267/50"
+ },
+ "exact": {
+  "random_schedules_checked_exactly": 900,
+  "exact_linear_row_loads_equal": 180
+ },
+ "nonlinear": {
+  "linear": {
+   "sleeved_peak_error_below": 1e-06,
+   "bare_peak": 1.7043
+  },
+  "softening_power": {
+   "sleeved_peak_error_below": 1e-06,
+   "bare_peak": 2.8006
+  },
+  "stiffening_sqrt": {
+   "sleeved_peak_error_below": 1e-06,
+   "bare_peak": 2.4862
+  },
+  "bilinear": {
+   "sleeved_peak_error_below": 1e-06,
+   "bare_peak": 4.8543
+  }
+ },
+ "limits": {
+  "16": {
+   "steel_trilinear": 1.021,
+   "steel_5_3": 1.0928,
+   "sustained_epoxy": 1.7001
+  },
+  "18": {
+   "steel_trilinear": 1.1486,
+   "steel_5_3": 1.2294,
+   "sustained_epoxy": 1.9126
+  },
+  "20": {
+   "steel_trilinear": 1.2763,
+   "steel_5_3": 1.366,
+   "sustained_epoxy": 2.1251
+  },
+  "24": {
+   "steel_trilinear": 1.5315,
+   "steel_5_3": 1.6392,
+   "sustained_epoxy": 2.5501
+  }
+ },
+ "peak_without_sleeves": {
+  "16": {
+   "5.34": 1.7043,
+   "20.00": 2.8003,
+   "100.00": 4.8543
+  },
+  "18": {
+   "5.34": 1.8743,
+   "20.00": 3.1456,
+   "100.00": 5.461
+  },
+  "20": {
+   "5.34": 2.0525,
+   "20.00": 3.4929,
+   "100.00": 6.0678
+  },
+  "24": {
+   "5.34": 2.4256,
+   "20.00": 4.1898,
+   "100.00": 7.2814
+  }
+ },
+ "peak_without_sleeves_at_declared_M8_stiffness": {
+  "1.4": {
+   "16": 1.215,
+   "18": 1.275,
+   "20": 1.34
+  },
+  "16.7": {
+   "16": 2.611,
+   "18": 2.93,
+   "20": 3.252
+  }
+ },
+ "upstream_gates": {
+  "source": "cfrp-truss pull request 13, commit 4102e37, rerun 2026-12-22 in a separate worktree",
+  "assumes": "equal sharing",
+  "16": {
+   "concrete_interaction": 0.6382,
+   "steel_5_3": 0.8625,
+   "steel_trilinear": 1.1753,
+   "failing_gates": [],
+   "peak_allowed": 1.021
+  },
+  "18": {
+   "concrete_interaction": 0.5252,
+   "steel_5_3": 0.7087,
+   "steel_trilinear": 1.0447,
+   "failing_gates": [],
+   "peak_allowed": 1.1486
+  },
+  "20": {
+   "concrete_interaction": 0.4411,
+   "steel_5_3": 0.5946,
+   "steel_trilinear": 0.9403,
+   "failing_gates": [],
+   "peak_allowed": 1.2762
+  }
+ },
+ "controls": {
+  "correct_schedule": {
+   "5.34": {
+    "peak": 1.0,
+    "row": 0
+   },
+   "20.00": {
+    "peak": 1.0,
+    "row": 0
+   },
+   "100.00": {
+    "peak": 1.0,
+    "row": 0
+   }
+  },
+  "no_sleeves": {
+   "5.34": {
+    "peak": 1.7043,
+    "row": 1
+   },
+   "20.00": {
+    "peak": 2.8003,
+    "row": 1
+   },
+   "100.00": {
+    "peak": 4.8543,
+    "row": 1
+   }
+  },
+  "uniform_sleeves_same_total": {
+   "5.34": {
+    "peak": 1.494,
+    "row": 1
+   },
+   "20.00": {
+    "peak": 1.8482,
+    "row": 1
+   },
+   "100.00": {
+    "peak": 2.0758,
+    "row": 1
+   }
+  },
+  "schedule_reversed": {
+   "5.34": {
+    "peak": 1.9467,
+    "row": 1
+   },
+   "20.00": {
+    "peak": 3.1925,
+    "row": 1
+   },
+   "100.00": {
+    "peak": 5.4127,
+    "row": 1
+   }
+  },
+  "sleeves_cut_for_chord_EA_50pct_too_high": {
+   "5.34": {
+    "peak": 1.1438,
+    "row": 1
+   },
+   "20.00": {
+    "peak": 1.2237,
+    "row": 1
+   },
+   "100.00": {
+    "peak": 1.2654,
+    "row": 1
+   }
+  },
+  "sleeves_cut_for_chord_EA_50pct_too_low": {
+   "5.34": {
+    "peak": 1.2762,
+    "row": 8
+   },
+   "20.00": {
+    "peak": 1.5485,
+    "row": 8
+   },
+   "100.00": {
+    "peak": 1.9395,
+    "row": 8
+   }
+  }
+ },
+ "tolerance": {
+  "peaks": {
+   "16": {
+    "limit": 1.021,
+    "boxes": {
+     "dowel_5": {
+      "5.34": 1.092,
+      "20.00": 1.083,
+      "100.00": 1.068
+     },
+     "dowel_10": {
+      "5.34": 1.191,
+      "20.00": 1.172,
+      "100.00": 1.139
+     },
+     "dowel_20": {
+      "5.34": 1.42,
+      "20.00": 1.374,
+      "100.00": 1.294
+     },
+     "dowel_30": {
+      "5.34": 1.7,
+      "20.00": 1.616,
+      "100.00": 1.471
+     },
+     "sleeve_2": {
+      "5.34": 1.015,
+      "20.00": 1.022,
+      "100.00": 1.03
+     },
+     "sleeve_5": {
+      "5.34": 1.037,
+      "20.00": 1.056,
+      "100.00": 1.076
+     },
+     "sleeve_10": {
+      "5.34": 1.077,
+      "20.00": 1.115,
+      "100.00": 1.157
+     },
+     "chord_2": {
+      "5.34": 1.007,
+      "20.00": 1.012,
+      "100.00": 1.021
+     },
+     "chord_5": {
+      "5.34": 1.019,
+      "20.00": 1.03,
+      "100.00": 1.051
+     },
+     "tight_dowel5_sleeve2_chord1": {
+      "5.34": 1.101,
+      "20.00": 1.103,
+      "100.00": 1.101
+     },
+     "good_dowel10_sleeve5_chord2": {
+      "5.34": 1.215,
+      "20.00": 1.221,
+      "100.00": 1.221
+     },
+     "loose_dowel20_sleeve5_chord3": {
+      "5.34": 1.45,
+      "20.00": 1.436,
+      "100.00": 1.397
+     },
+     "mismatch_100ue": {
+      "5.34": 1.015,
+      "20.00": 1.022,
+      "100.00": 1.025
+     },
+     "mismatch_300ue": {
+      "5.34": 1.046,
+      "20.00": 1.066,
+      "100.00": 1.075
+     },
+     "gap_0.05mm": {
+      "5.34": 1.021,
+      "20.00": 1.071,
+      "100.00": 1.293
+     },
+     "gap_0.10mm": {
+      "5.34": 1.042,
+      "20.00": 1.142,
+      "100.00": 1.587
+     }
+    }
+   },
+   "18": {
+    "limit": 1.1486,
+    "boxes": {
+     "dowel_5": {
+      "5.34": 1.092,
+      "20.00": 1.083,
+      "100.00": 1.068
+     },
+     "dowel_10": {
+      "5.34": 1.192,
+      "20.00": 1.173,
+      "100.00": 1.139
+     },
+     "dowel_20": {
+      "5.34": 1.422,
+      "20.00": 1.375,
+      "100.00": 1.294
+     },
+     "dowel_30": {
+      "5.34": 1.704,
+      "20.00": 1.617,
+      "100.00": 1.471
+     },
+     "sleeve_2": {
+      "5.34": 1.016,
+      "20.00": 1.023,
+      "100.00": 1.031
+     },
+     "sleeve_5": {
+      "5.34": 1.042,
+      "20.00": 1.059,
+      "100.00": 1.08
+     },
+     "sleeve_10": {
+      "5.34": 1.086,
+      "20.00": 1.123,
+      "100.00": 1.165
+     },
+     "chord_2": {
+      "5.34": 1.008,
+      "20.00": 1.014,
+      "100.00": 1.022
+     },
+     "chord_5": {
+      "5.34": 1.021,
+      "20.00": 1.034,
+      "100.00": 1.055
+     },
+     "tight_dowel5_sleeve2_chord1": {
+      "5.34": 1.103,
+      "20.00": 1.105,
+      "100.00": 1.103
+     },
+     "good_dowel10_sleeve5_chord2": {
+      "5.34": 1.22,
+      "20.00": 1.227,
+      "100.00": 1.227
+     },
+     "loose_dowel20_sleeve5_chord3": {
+      "5.34": 1.458,
+      "20.00": 1.444,
+      "100.00": 1.406
+     },
+     "mismatch_100ue": {
+      "5.34": 1.017,
+      "20.00": 1.023,
+      "100.00": 1.025
+     },
+     "mismatch_300ue": {
+      "5.34": 1.05,
+      "20.00": 1.068,
+      "100.00": 1.076
+     },
+     "gap_0.05mm": {
+      "5.34": 1.023,
+      "20.00": 1.08,
+      "100.00": 1.33
+     },
+     "gap_0.10mm": {
+      "5.34": 1.047,
+      "20.00": 1.16,
+      "100.00": 1.66
+     }
+    }
+   },
+   "20": {
+    "limit": 1.2763,
+    "boxes": {
+     "dowel_5": {
+      "5.34": 1.092,
+      "20.00": 1.083,
+      "100.00": 1.068
+     },
+     "dowel_10": {
+      "5.34": 1.192,
+      "20.00": 1.173,
+      "100.00": 1.139
+     },
+     "dowel_20": {
+      "5.34": 1.423,
+      "20.00": 1.375,
+      "100.00": 1.294
+     },
+     "dowel_30": {
+      "5.34": 1.707,
+      "20.00": 1.618,
+      "100.00": 1.471
+     },
+     "sleeve_2": {
+      "5.34": 1.018,
+      "20.00": 1.025,
+      "100.00": 1.033
+     },
+     "sleeve_5": {
+      "5.34": 1.045,
+      "20.00": 1.063,
+      "100.00": 1.084
+     },
+     "sleeve_10": {
+      "5.34": 1.093,
+      "20.00": 1.13,
+      "100.00": 1.173
+     },
+     "chord_2": {
+      "5.34": 1.009,
+      "20.00": 1.015,
+      "100.00": 1.024
+     },
+     "chord_5": {
+      "5.34": 1.023,
+      "20.00": 1.037,
+      "100.00": 1.059
+     },
+     "tight_dowel5_sleeve2_chord1": {
+      "5.34": 1.105,
+      "20.00": 1.107,
+      "100.00": 1.106
+     },
+     "good_dowel10_sleeve5_chord2": {
+      "5.34": 1.224,
+      "20.00": 1.232,
+      "100.00": 1.233
+     },
+     "loose_dowel20_sleeve5_chord3": {
+      "5.34": 1.464,
+      "20.00": 1.452,
+      "100.00": 1.413
+     },
+     "mismatch_100ue": {
+      "5.34": 1.018,
+      "20.00": 1.023,
+      "100.00": 1.025
+     },
+     "mismatch_300ue": {
+      "5.34": 1.054,
+      "20.00": 1.07,
+      "100.00": 1.076
+     },
+     "gap_0.05mm": {
+      "5.34": 1.026,
+      "20.00": 1.089,
+      "100.00": 1.367
+     },
+     "gap_0.10mm": {
+      "5.34": 1.052,
+      "20.00": 1.178,
+      "100.00": 1.734
+     }
+    }
+   },
+   "24": {
+    "limit": 1.5315,
+    "boxes": {
+     "dowel_5": {
+      "5.34": 1.092,
+      "20.00": 1.083,
+      "100.00": 1.068
+     },
+     "dowel_10": {
+      "5.34": 1.193,
+      "20.00": 1.173,
+      "100.00": 1.139
+     },
+     "dowel_20": {
+      "5.34": 1.425,
+      "20.00": 1.376,
+      "100.00": 1.294
+     },
+     "dowel_30": {
+      "5.34": 1.711,
+      "20.00": 1.619,
+      "100.00": 1.472
+     },
+     "sleeve_2": {
+      "5.34": 1.02,
+      "20.00": 1.027,
+      "100.00": 1.035
+     },
+     "sleeve_5": {
+      "5.34": 1.051,
+      "20.00": 1.069,
+      "100.00": 1.09
+     },
+     "sleeve_10": {
+      "5.34": 1.105,
+      "20.00": 1.142,
+      "100.00": 1.186
+     },
+     "chord_2": {
+      "5.34": 1.01,
+      "20.00": 1.017,
+      "100.00": 1.026
+     },
+     "chord_5": {
+      "5.34": 1.026,
+      "20.00": 1.043,
+      "100.00": 1.065
+     },
+     "tight_dowel5_sleeve2_chord1": {
+      "5.34": 1.108,
+      "20.00": 1.111,
+      "100.00": 1.11
+     },
+     "good_dowel10_sleeve5_chord2": {
+      "5.34": 1.232,
+      "20.00": 1.242,
+      "100.00": 1.243
+     },
+     "loose_dowel20_sleeve5_chord3": {
+      "5.34": 1.476,
+      "20.00": 1.465,
+      "100.00": 1.426
+     },
+     "mismatch_100ue": {
+      "5.34": 1.02,
+      "20.00": 1.024,
+      "100.00": 1.026
+     },
+     "mismatch_300ue": {
+      "5.34": 1.06,
+      "20.00": 1.072,
+      "100.00": 1.077
+     },
+     "gap_0.05mm": {
+      "5.34": 1.031,
+      "20.00": 1.107,
+      "100.00": 1.44
+     },
+     "gap_0.10mm": {
+      "5.34": 1.063,
+      "20.00": 1.214,
+      "100.00": 1.881
+     }
+    }
+   }
+  },
+  "largest_single_tolerance": {
+   "16": {
+    "5.34": {
+     "dowel_pct": 1.18,
+     "sleeve_pct": 2.84,
+     "chord_pct": 5.48,
+     "gap_mm": 0.05,
+     "mismatch_ue": 138.0,
+     "concrete_stretch_ue": 85.0
+    },
+    "20.00": {
+     "dowel_pct": 1.3,
+     "sleeve_pct": 1.92,
+     "chord_pct": 3.42,
+     "gap_mm": 0.015,
+     "mismatch_ue": 96.0,
+     "concrete_stretch_ue": 37.0
+    },
+    "100.00": {
+     "dowel_pct": 1.58,
+     "sleeve_pct": 1.41,
+     "chord_pct": 2.02,
+     "gap_mm": 0.004,
+     "mismatch_ue": 84.0,
+     "concrete_stretch_ue": 18.0
+    }
+   },
+   "18": {
+    "5.34": {
+     "dowel_pct": 7.89,
+     "sleeve_pct": 16.68,
+     "chord_pct": 27.85,
+     "gap_mm": 0.317,
+     "mismatch_ue": 888.0,
+     "concrete_stretch_ue": 498.0
+    },
+    "20.00": {
+     "dowel_pct": 8.7,
+     "sleeve_pct": 11.96,
+     "chord_pct": 22.27,
+     "gap_mm": 0.093,
+     "mismatch_ue": 655.0,
+     "concrete_stretch_ue": 222.0
+    },
+    "100.00": {
+     "dowel_pct": 10.65,
+     "sleeve_pct": 9.04,
+     "chord_pct": 13.76,
+     "gap_mm": 0.023,
+     "mismatch_ue": 588.0,
+     "concrete_stretch_ue": 112.0
+    }
+   },
+   "20": {
+    "5.34": {
+     "dowel_pct": 13.86,
+     "sleeve_pct": 26.49,
+     "chord_pct": 40.87,
+     "gap_mm": 0.529,
+     "mismatch_ue": 1532.0,
+     "concrete_stretch_ue": 786.0
+    },
+    "20.00": {
+     "dowel_pct": 15.33,
+     "sleeve_pct": 19.85,
+     "chord_pct": 35.08,
+     "gap_mm": 0.155,
+     "mismatch_ue": 1187.0,
+     "concrete_stretch_ue": 358.0
+    },
+    "100.00": {
+     "dowel_pct": 18.9,
+     "sleeve_pct": 15.37,
+     "chord_pct": 24.64,
+     "gap_mm": 0.038,
+     "mismatch_ue": 667.0,
+     "concrete_stretch_ue": 184.0
+    }
+   },
+   "24": {
+    "5.34": {
+     "dowel_pct": 23.99,
+     "sleeve_pct": 39.58,
+     "chord_pct": 56.38,
+     "gap_mm": 0.846,
+     "mismatch_ue": 2170.0,
+     "concrete_stretch_ue": 1154.0
+    },
+    "20.00": {
+     "dowel_pct": 26.62,
+     "sleeve_pct": 31.55,
+     "chord_pct": 52.09,
+     "gap_mm": 0.249,
+     "mismatch_ue": 1028.0,
+     "concrete_stretch_ue": 546.0
+    },
+    "100.00": {
+     "dowel_pct": 33.06,
+     "sleeve_pct": 25.38,
+     "chord_pct": 43.86,
+     "gap_mm": 0.06,
+     "mismatch_ue": 540.0,
+     "concrete_stretch_ue": 287.0
+    }
+   }
+  },
+  "spare_sleeve": [
+   {
+    "spare_mm_per_kN_per_dowel": 0.0,
+    "extra_slip_mm_16": 0.0,
+    "dowel_pct_allowed_16": {
+     "5.34": 1.2,
+     "20.00": 1.3,
+     "100.00": 1.6
+    },
+    "extra_slip_mm_18": 0.0,
+    "dowel_pct_allowed_18": {
+     "5.34": 7.9,
+     "20.00": 8.7,
+     "100.00": 10.7
+    },
+    "extra_slip_mm_20": 0.0,
+    "dowel_pct_allowed_20": {
+     "5.34": 13.9,
+     "20.00": 15.3,
+     "100.00": 18.9
+    }
+   },
+   {
+    "spare_mm_per_kN_per_dowel": 0.05,
+    "extra_slip_mm_16": 0.56,
+    "dowel_pct_allowed_16": {
+     "5.34": 1.5,
+     "20.00": 2.5,
+     "100.00": 7.6
+    },
+    "extra_slip_mm_18": 0.5,
+    "dowel_pct_allowed_18": {
+     "5.34": 9.9,
+     "20.00": 16.2,
+     "100.00": 43.2
+    },
+    "extra_slip_mm_20": 0.45,
+    "dowel_pct_allowed_20": {
+     "5.34": 17.2,
+     "20.00": 27.7,
+     "100.00": 61.5
+    }
+   },
+   {
+    "spare_mm_per_kN_per_dowel": 0.1,
+    "extra_slip_mm_16": 1.13,
+    "dowel_pct_allowed_16": {
+     "5.34": 1.8,
+     "20.00": 3.6,
+     "100.00": 13.2
+    },
+    "extra_slip_mm_18": 1.0,
+    "dowel_pct_allowed_18": {
+     "5.34": 11.8,
+     "20.00": 23.1,
+     "100.00": 60.1
+    },
+    "extra_slip_mm_20": 0.9,
+    "dowel_pct_allowed_20": {
+     "5.34": 20.5,
+     "20.00": 38.0,
+     "100.00": 75.5
+    }
+   },
+   {
+    "spare_mm_per_kN_per_dowel": 0.2,
+    "extra_slip_mm_16": 2.26,
+    "dowel_pct_allowed_16": {
+     "5.34": 2.4,
+     "20.00": 5.8,
+     "100.00": 23.4
+    },
+    "extra_slip_mm_18": 2.0,
+    "dowel_pct_allowed_18": {
+     "5.34": 15.6,
+     "20.00": 35.1,
+     "100.00": 75.4
+    },
+    "extra_slip_mm_20": 1.8,
+    "dowel_pct_allowed_20": {
+     "5.34": 26.7,
+     "20.00": 52.9,
+     "100.00": 85.8
+    }
+   },
+   {
+    "spare_mm_per_kN_per_dowel": 0.3,
+    "extra_slip_mm_16": 3.38,
+    "dowel_pct_allowed_16": {
+     "5.34": 3.0,
+     "20.00": 8.0,
+     "100.00": 32.3
+    },
+    "extra_slip_mm_18": 3.01,
+    "dowel_pct_allowed_18": {
+     "5.34": 19.3,
+     "20.00": 44.6,
+     "100.00": 82.3
+    },
+    "extra_slip_mm_20": 2.71,
+    "dowel_pct_allowed_20": {
+     "5.34": 32.4,
+     "20.00": 62.5,
+     "100.00": 90.0
+    }
+   }
+  ],
+  "any_stiffness_0.1_to_1e5": {
+   "16": {
+    "limit": 1.021,
+    "tight_spare0.0": {
+     "peak": 1.103,
+     "passes": false
+    },
+    "tight_spare0.1": {
+     "peak": 1.098,
+     "passes": false
+    },
+    "tight_spare0.3": {
+     "peak": 1.096,
+     "passes": false
+    },
+    "good_spare0.0": {
+     "peak": 1.222,
+     "passes": false
+    },
+    "good_spare0.1": {
+     "peak": 1.205,
+     "passes": false
+    },
+    "good_spare0.3": {
+     "peak": 1.203,
+     "passes": false
+    },
+    "loose_spare0.0": {
+     "peak": 1.455,
+     "passes": false
+    },
+    "loose_spare0.1": {
+     "peak": 1.451,
+     "passes": false
+    },
+    "loose_spare0.3": {
+     "peak": 1.443,
+     "passes": false
+    }
+   },
+   "18": {
+    "limit": 1.149,
+    "tight_spare0.0": {
+     "peak": 1.105,
+     "passes": true
+    },
+    "tight_spare0.1": {
+     "peak": 1.098,
+     "passes": true
+    },
+    "tight_spare0.3": {
+     "peak": 1.097,
+     "passes": true
+    },
+    "good_spare0.0": {
+     "peak": 1.228,
+     "passes": false
+    },
+    "good_spare0.1": {
+     "peak": 1.207,
+     "passes": false
+    },
+    "good_spare0.3": {
+     "peak": 1.205,
+     "passes": false
+    },
+    "loose_spare0.0": {
+     "peak": 1.46,
+     "passes": false
+    },
+    "loose_spare0.1": {
+     "peak": 1.456,
+     "passes": false
+    },
+    "loose_spare0.3": {
+     "peak": 1.448,
+     "passes": false
+    }
+   },
+   "20": {
+    "limit": 1.276,
+    "tight_spare0.0": {
+     "peak": 1.107,
+     "passes": true
+    },
+    "tight_spare0.1": {
+     "peak": 1.099,
+     "passes": true
+    },
+    "tight_spare0.3": {
+     "peak": 1.098,
+     "passes": true
+    },
+    "good_spare0.0": {
+     "peak": 1.234,
+     "passes": true
+    },
+    "good_spare0.1": {
+     "peak": 1.208,
+     "passes": true
+    },
+    "good_spare0.3": {
+     "peak": 1.206,
+     "passes": true
+    },
+    "loose_spare0.0": {
+     "peak": 1.465,
+     "passes": false
+    },
+    "loose_spare0.1": {
+     "peak": 1.46,
+     "passes": false
+    },
+    "loose_spare0.3": {
+     "peak": 1.452,
+     "passes": false
+    }
+   },
+   "24": {
+    "limit": 1.532,
+    "tight_spare0.0": {
+     "peak": 1.111,
+     "passes": true
+    },
+    "tight_spare0.1": {
+     "peak": 1.1,
+     "passes": true
+    },
+    "tight_spare0.3": {
+     "peak": 1.099,
+     "passes": true
+    },
+    "good_spare0.0": {
+     "peak": 1.244,
+     "passes": true
+    },
+    "good_spare0.1": {
+     "peak": 1.211,
+     "passes": true
+    },
+    "good_spare0.3": {
+     "peak": 1.209,
+     "passes": true
+    },
+    "loose_spare0.0": {
+     "peak": 1.476,
+     "passes": true
+    },
+    "loose_spare0.1": {
+     "peak": 1.466,
+     "passes": true
+    },
+    "loose_spare0.3": {
+     "peak": 1.458,
+     "passes": true
+    }
+   }
+  },
+  "all_together_10_5_2_gap0.05_mismatch200ue": {
+   "18_spare0.0": {
+    "5.34": 1.245,
+    "20.00": 1.312,
+    "100.00": 1.57,
+    "any_k": "a dowel loses contact",
+    "passes_any_k": false
+   },
+   "18_spare0.1": {
+    "5.34": 1.197,
+    "20.00": 1.184,
+    "100.00": 1.174,
+    "any_k": 1.207,
+    "passes_any_k": false
+   },
+   "18_spare0.2": {
+    "5.34": 1.173,
+    "20.00": 1.154,
+    "100.00": 1.144,
+    "any_k": 1.206,
+    "passes_any_k": false
+   },
+   "18_spare0.3": {
+    "5.34": 1.159,
+    "20.00": 1.14,
+    "100.00": 1.132,
+    "any_k": 1.205,
+    "passes_any_k": false
+   },
+   "18_spare0.4": {
+    "5.34": 1.149,
+    "20.00": 1.132,
+    "100.00": 1.125,
+    "any_k": 1.204,
+    "passes_any_k": false
+   },
+   "20_spare0.0": {
+    "5.34": 1.253,
+    "20.00": 1.327,
+    "100.00": 1.614,
+    "any_k": "a dowel loses contact",
+    "passes_any_k": false
+   },
+   "20_spare0.1": {
+    "5.34": 1.203,
+    "20.00": 1.192,
+    "100.00": 1.183,
+    "any_k": 1.209,
+    "passes_any_k": true
+   },
+   "20_spare0.2": {
+    "5.34": 1.178,
+    "20.00": 1.16,
+    "100.00": 1.15,
+    "any_k": 1.208,
+    "passes_any_k": true
+   },
+   "20_spare0.3": {
+    "5.34": 1.163,
+    "20.00": 1.145,
+    "100.00": 1.137,
+    "any_k": 1.207,
+    "passes_any_k": true
+   },
+   "20_spare0.4": {
+    "5.34": 1.153,
+    "20.00": 1.136,
+    "100.00": 1.129,
+    "any_k": 1.206,
+    "passes_any_k": true
+   },
+   "24_spare0.0": {
+    "5.34": 1.266,
+    "20.00": 1.356,
+    "100.00": 1.7,
+    "any_k": "a dowel loses contact",
+    "passes_any_k": false
+   },
+   "24_spare0.1": {
+    "5.34": 1.214,
+    "20.00": 1.207,
+    "100.00": 1.2,
+    "any_k": 1.215,
+    "passes_any_k": true
+   },
+   "24_spare0.2": {
+    "5.34": 1.187,
+    "20.00": 1.171,
+    "100.00": 1.162,
+    "any_k": 1.21,
+    "passes_any_k": true
+   },
+   "24_spare0.3": {
+    "5.34": 1.171,
+    "20.00": 1.154,
+    "100.00": 1.146,
+    "any_k": 1.209,
+    "passes_any_k": true
+   },
+   "24_spare0.4": {
+    "5.34": 1.16,
+    "20.00": 1.144,
+    "100.00": 1.137,
+    "any_k": 1.208,
+    "passes_any_k": true
+   }
+  },
+  "all_together_gap0.05_mismatch_plus_or_minus_200ue": {
+   "18_tight_spare0.1": {
+    "any_k": 1.185,
+    "limit": 1.149,
+    "passes_any_k": false,
+    "first_failing_k_tried": 7.94,
+    "extra_slip_mm": 1.0
+   },
+   "18_tight_spare0.2": {
+    "any_k": 1.127,
+    "limit": 1.149,
+    "passes_any_k": true,
+    "first_failing_k_tried": null,
+    "extra_slip_mm": 2.0
+   },
+   "18_tight_spare0.3": {
+    "any_k": 1.104,
+    "limit": 1.149,
+    "passes_any_k": true,
+    "first_failing_k_tried": null,
+    "extra_slip_mm": 3.01
+   },
+   "18_tight_spare0.4": {
+    "any_k": 1.099,
+    "limit": 1.149,
+    "passes_any_k": true,
+    "first_failing_k_tried": null,
+    "extra_slip_mm": 4.01
+   },
+   "18_good_spare0.1": {
+    "any_k": 1.265,
+    "limit": 1.149,
+    "passes_any_k": false,
+    "first_failing_k_tried": 0.1,
+    "extra_slip_mm": 1.0
+   },
+   "18_good_spare0.2": {
+    "any_k": 1.212,
+    "limit": 1.149,
+    "passes_any_k": false,
+    "first_failing_k_tried": 0.1,
+    "extra_slip_mm": 2.0
+   },
+   "18_good_spare0.3": {
+    "any_k": 1.207,
+    "limit": 1.149,
+    "passes_any_k": false,
+    "first_failing_k_tried": 0.1,
+    "extra_slip_mm": 3.01
+   },
+   "18_good_spare0.4": {
+    "any_k": 1.206,
+    "limit": 1.149,
+    "passes_any_k": false,
+    "first_failing_k_tried": 0.1,
+    "extra_slip_mm": 4.01
+   },
+   "20_good_spare0.1": {
+    "any_k": 1.29,
+    "limit": 1.276,
+    "passes_any_k": false,
+    "first_failing_k_tried": 15.85,
+    "extra_slip_mm": 0.9
+   },
+   "20_good_spare0.2": {
+    "any_k": 1.223,
+    "limit": 1.276,
+    "passes_any_k": true,
+    "first_failing_k_tried": null,
+    "extra_slip_mm": 1.8
+   },
+   "20_good_spare0.3": {
+    "any_k": 1.209,
+    "limit": 1.276,
+    "passes_any_k": true,
+    "first_failing_k_tried": null,
+    "extra_slip_mm": 2.71
+   },
+   "20_good_spare0.4": {
+    "any_k": 1.208,
+    "limit": 1.276,
+    "passes_any_k": true,
+    "first_failing_k_tried": null,
+    "extra_slip_mm": 3.61
+   }
+  }
+ },
+ "monte_carlo": {
+  "n": 18,
+  "k": 20.0,
+  "box": "10/5/2",
+  "median": 1.06,
+  "p95": 1.091,
+  "largest_seen": 1.135,
+  "corner": 1.227
+ },
+ "creep": {
+  "16_5.34": {
+   "sustained_peak": {
+    "0.05": 1.015,
+    "0.2": 1.061,
+    "0.5": 1.146,
+    "1.0": 1.276
+   },
+   "factored_peak": {
+    "0.05": 1.013,
+    "0.2": 1.051,
+    "0.5": 1.122,
+    "1.0": 1.23
+   },
+   "largest_phi_steel": 0.082,
+   "peak_row_at_phi_0.5": 8
+  },
+  "16_20.00": {
+   "sustained_peak": {
+    "0.05": 1.031,
+    "0.2": 1.122,
+    "0.5": 1.292,
+    "1.0": 1.549
+   },
+   "factored_peak": {
+    "0.05": 1.026,
+    "0.2": 1.101,
+    "0.5": 1.243,
+    "1.0": 1.457
+   },
+   "largest_phi_steel": 0.04,
+   "peak_row_at_phi_0.5": 8
+  },
+  "16_100.00": {
+   "sustained_peak": {
+    "0.05": 1.052,
+    "0.2": 1.205,
+    "0.5": 1.497,
+    "1.0": 1.94
+   },
+   "factored_peak": {
+    "0.05": 1.043,
+    "0.2": 1.171,
+    "0.5": 1.414,
+    "1.0": 1.783
+   },
+   "largest_phi_steel": 0.024,
+   "peak_row_at_phi_0.5": 8
+  },
+  "18_5.34": {
+   "sustained_peak": {
+    "0.05": 1.018,
+    "0.2": 1.07,
+    "0.5": 1.169,
+    "1.0": 1.319
+   },
+   "factored_peak": {
+    "0.05": 1.015,
+    "0.2": 1.059,
+    "0.5": 1.141,
+    "1.0": 1.266
+   },
+   "largest_phi_steel": 0.529,
+   "peak_row_at_phi_0.5": 9
+  },
+  "18_20.00": {
+   "sustained_peak": {
+    "0.05": 1.035,
+    "0.2": 1.135,
+    "0.5": 1.325,
+    "1.0": 1.613
+   },
+   "factored_peak": {
+    "0.05": 1.029,
+    "0.2": 1.113,
+    "0.5": 1.271,
+    "1.0": 1.511
+   },
+   "largest_phi_steel": 0.266,
+   "peak_row_at_phi_0.5": 9
+  },
+  "18_100.00": {
+   "sustained_peak": {
+    "0.05": 1.056,
+    "0.2": 1.221,
+    "0.5": 1.539,
+    "1.0": 2.027
+   },
+   "factored_peak": {
+    "0.05": 1.047,
+    "0.2": 1.184,
+    "0.5": 1.449,
+    "1.0": 1.856
+   },
+   "largest_phi_steel": 0.161,
+   "peak_row_at_phi_0.5": 9
+  },
+  "20_5.34": {
+   "sustained_peak": {
+    "0.05": 1.02,
+    "0.2": 1.08,
+    "0.5": 1.192,
+    "1.0": 1.361
+   },
+   "factored_peak": {
+    "0.05": 1.017,
+    "0.2": 1.067,
+    "0.5": 1.16,
+    "1.0": 1.301
+   },
+   "largest_phi_steel": 0.908,
+   "peak_row_at_phi_0.5": 10
+  },
+  "20_20.00": {
+   "sustained_peak": {
+    "0.05": 1.038,
+    "0.2": 1.148,
+    "0.5": 1.356,
+    "1.0": 1.674
+   },
+   "factored_peak": {
+    "0.05": 1.031,
+    "0.2": 1.123,
+    "0.5": 1.297,
+    "1.0": 1.562
+   },
+   "largest_phi_steel": 0.463,
+   "peak_row_at_phi_0.5": 10
+  },
+  "20_100.00": {
+   "sustained_peak": {
+    "0.05": 1.059,
+    "0.2": 1.236,
+    "0.5": 1.578,
+    "1.0": 2.109
+   },
+   "factored_peak": {
+    "0.05": 1.05,
+    "0.2": 1.197,
+    "0.5": 1.482,
+    "1.0": 1.924
+   },
+   "largest_phi_steel": 0.282,
+   "peak_row_at_phi_0.5": 10
+  }
+ },
+ "staged_clearance": {
+  "clearance_mm": {
+   "16": [
+    2.957,
+    2.218,
+    1.584,
+    1.056,
+    0.634,
+    0.317,
+    0.106,
+    0.0
+   ],
+   "18": [
+    3.379,
+    2.628,
+    1.971,
+    1.408,
+    0.939,
+    0.563,
+    0.282,
+    0.094,
+    0.0
+   ],
+   "20": [
+    3.802,
+    3.041,
+    2.365,
+    1.774,
+    1.267,
+    0.845,
+    0.507,
+    0.253,
+    0.084,
+    0.0
+   ]
+  },
+  "at_sustained_load_16": {
+   "5.34": {
+    "largest_row_over_average": 1.076,
+    "row": 8
+   },
+   "20.00": {
+    "largest_row_over_average": 1.154,
+    "row": 8
+   },
+   "100.00": {
+    "largest_row_over_average": 1.198,
+    "row": 8
+   }
+  },
+  "worst_16_18_20": {
+   "16_5.34": {
+    "good_10_5_2": 1.21,
+    "gap_0.10mm": 1.044,
+    "gap_allowed_mm": 0.048
+   },
+   "16_20.00": {
+    "good_10_5_2": 1.221,
+    "gap_0.10mm": 1.157,
+    "gap_allowed_mm": 0.013
+   },
+   "16_100.00": {
+    "good_10_5_2": 1.257,
+    "gap_0.10mm": 1.693,
+    "gap_allowed_mm": 0.003
+   },
+   "18_5.34": {
+    "good_10_5_2": 1.215,
+    "gap_0.10mm": 1.049,
+    "gap_allowed_mm": 0.301
+   },
+   "18_20.00": {
+    "good_10_5_2": 1.228,
+    "gap_0.10mm": 1.178,
+    "gap_allowed_mm": 0.084
+   },
+   "18_100.00": {
+    "good_10_5_2": 1.274,
+    "gap_0.10mm": 1.78,
+    "gap_allowed_mm": 0.019
+   },
+   "20_5.34": {
+    "good_10_5_2": 1.219,
+    "gap_0.10mm": 1.055,
+    "gap_allowed_mm": 0.501
+   },
+   "20_20.00": {
+    "good_10_5_2": 1.235,
+    "gap_0.10mm": 1.198,
+    "gap_allowed_mm": 0.14
+   },
+   "20_100.00": {
+    "good_10_5_2": 1.292,
+    "gap_0.10mm": 1.867,
+    "gap_allowed_mm": 0.032
+   }
+  }
+ },
+ "slip": {
+  "16": {
+   "zone_stretch_ultimate_mm": 2.957,
+   "zone_stretch_sustained_mm": 2.464,
+   "zone_length_mm": 1540,
+   "free_chord_mm": 2520,
+   "travel_both_ends_over_free_chord_ue": 1955.0,
+   "prestress_lost_if_taken_up_after_locking": 0.379
+  },
+  "18": {
+   "zone_stretch_ultimate_mm": 3.379,
+   "zone_stretch_sustained_mm": 2.816,
+   "zone_length_mm": 1760,
+   "free_chord_mm": 2080,
+   "travel_both_ends_over_free_chord_ue": 2708.0,
+   "prestress_lost_if_taken_up_after_locking": 0.458
+  },
+  "20": {
+   "zone_stretch_ultimate_mm": 3.802,
+   "zone_stretch_sustained_mm": 3.168,
+   "zone_length_mm": 1980,
+   "free_chord_mm": 1640,
+   "travel_both_ends_over_free_chord_ue": 3863.0,
+   "prestress_lost_if_taken_up_after_locking": 0.547
+  },
+  "dowels_set_after_stressing_then_released": {
+   "no_sleeves": {
+    "5.34": {
+     "peak": 1.704,
+     "row": 8
+    },
+    "20.00": {
+     "peak": 2.8,
+     "row": 8
+    },
+    "100.00": {
+     "peak": 4.854,
+     "row": 8
+    }
+   },
+   "triangular": {
+    "5.34": {
+     "peak": 1.947,
+     "row": 8
+    },
+    "20.00": {
+     "peak": 3.193,
+     "row": 8
+    },
+    "100.00": {
+     "peak": 5.413,
+     "row": 8
+    }
+   },
+   "triangular_reversed": {
+    "5.34": {
+     "peak": 1.0,
+     "row": 0
+    },
+    "20.00": {
+     "peak": 1.0,
+     "row": 0
+    },
+    "100.00": {
+     "peak": 1.0,
+     "row": 0
+    }
+   }
+  },
+  "dowels_set_after_stressing_then_loaded_to_factored": {
+   "16_spare0.0": {
+    "peak_at_factored_load_if_cut_for_release": {
+     "5.34": 1.158,
+     "20.00": 1.365,
+     "100.00": 1.736
+    },
+    "per_dowel_mm_per_kN_if_cut_for_factored_load": [
+     0.00312,
+     0.0,
+     0.00624,
+     0.02184,
+     0.04681,
+     0.08114,
+     0.12483,
+     0.17789
+    ]
+   },
+   "16_spare0.1": {
+    "peak_at_factored_load_if_cut_for_release": {
+     "5.34": 1.114,
+     "20.00": 1.185,
+     "100.00": 1.228
+    },
+    "per_dowel_mm_per_kN_if_cut_for_factored_load": [
+     0.10312,
+     0.1,
+     0.10624,
+     0.12184,
+     0.14681,
+     0.18114,
+     0.22483,
+     0.27789
+    ]
+   },
+   "16_spare0.2": {
+    "peak_at_factored_load_if_cut_for_release": {
+     "5.34": 1.09,
+     "20.00": 1.127,
+     "100.00": 1.145
+    },
+    "per_dowel_mm_per_kN_if_cut_for_factored_load": [
+     0.20312,
+     0.2,
+     0.20624,
+     0.22184,
+     0.24681,
+     0.28114,
+     0.32483,
+     0.37789
+    ]
+   },
+   "20_spare0.0": {
+    "peak_at_factored_load_if_cut_for_release": {
+     "5.34": 1.225,
+     "20.00": 1.494,
+     "100.00": 1.96
+    },
+    "per_dowel_mm_per_kN_if_cut_for_factored_load": [
+     0.00624,
+     0.0,
+     0.00312,
+     0.0156,
+     0.03745,
+     0.06865,
+     0.10923,
+     0.15916,
+     0.21846,
+     0.28712
+    ]
+   },
+   "20_spare0.1": {
+    "peak_at_factored_load_if_cut_for_release": {
+     "5.34": 1.166,
+     "20.00": 1.261,
+     "100.00": 1.317
+    },
+    "per_dowel_mm_per_kN_if_cut_for_factored_load": [
+     0.10624,
+     0.1,
+     0.10312,
+     0.1156,
+     0.13745,
+     0.16865,
+     0.20923,
+     0.25916,
+     0.31846,
+     0.38712
+    ]
+   },
+   "20_spare0.2": {
+    "peak_at_factored_load_if_cut_for_release": {
+     "5.34": 1.133,
+     "20.00": 1.184,
+     "100.00": 1.208
+    },
+    "per_dowel_mm_per_kN_if_cut_for_factored_load": [
+     0.20624,
+     0.2,
+     0.20312,
+     0.2156,
+     0.23745,
+     0.26865,
+     0.30923,
+     0.35916,
+     0.41846,
+     0.48712
+    ]
+   }
+  },
+  "loss_from_dowel_slip_after_release": {
+   "5.34": 0.304,
+   "20.00": 0.104,
+   "100.00": 0.023
+  }
+ },
+ "concrete": {
+  "r": 0.0357,
+  "schedule_factor_1_plus_r": 1.0357,
+  "peak_16_if_ignored": {
+   "5.34": 1.013,
+   "20.00": 1.0186,
+   "100.00": 1.0213
+  }
+ },
+ "beam_bending": {
+  "added_midspan_moment_kNm": 120,
+  "midspan_stretch_ue": {
+   "uncracked": 232,
+   "cracked": 1025
+  },
+  "16_spare0.0_uncracked": {
+   "5.34": 1.022,
+   "20.00": 1.046,
+   "100.00": 1.08
+  },
+  "16_spare0.0_cracked": {
+   "5.34": 1.097,
+   "20.00": 1.202,
+   "100.00": 1.354
+  },
+  "20_spare0.1_uncracked": {
+   "5.34": 1.026,
+   "20.00": 1.039,
+   "100.00": 1.046
+  },
+  "20_spare0.1_cracked": {
+   "5.34": 1.116,
+   "20.00": 1.172,
+   "100.00": 1.204
+  },
+  "20_spare0.2_uncracked": {
+   "5.34": 1.021,
+   "20.00": 1.029,
+   "100.00": 1.032
+  },
+  "20_spare0.2_cracked": {
+   "5.34": 1.094,
+   "20.00": 1.127,
+   "100.00": 1.142
+  },
+  "20_spare0.4_uncracked": {
+   "5.34": 1.016,
+   "20.00": 1.019,
+   "100.00": 1.021
+  },
+  "20_spare0.4_cracked": {
+   "5.34": 1.069,
+   "20.00": 1.085,
+   "100.00": 1.091
+  },
+  "20_dowels_bending_plus_all_tolerances": {
+   "uncracked_spare0.1": {
+    "any_k": 1.341,
+    "passes_any_k": false
+   },
+   "uncracked_spare0.2": {
+    "any_k": 1.253,
+    "passes_any_k": true
+   },
+   "uncracked_spare0.3": {
+    "any_k": 1.22,
+    "passes_any_k": true
+   },
+   "uncracked_spare0.4": {
+    "any_k": 1.209,
+    "passes_any_k": true
+   },
+   "cracked_spare0.1": {
+    "any_k": 1.517,
+    "passes_any_k": false
+   },
+   "cracked_spare0.2": {
+    "any_k": 1.372,
+    "passes_any_k": false
+   },
+   "cracked_spare0.3": {
+    "any_k": 1.306,
+    "passes_any_k": false
+   },
+   "cracked_spare0.4": {
+    "any_k": 1.267,
+    "passes_any_k": true
+   }
+  }
+ },
+ "ungraded_springs": {
+  "16": {
+   "perfect_parts": {
+    "mm_per_kN_per_dowel": 7.755,
+    "travel_mm": 87.5
+   },
+   "all_tolerances": "no spring up to 60 mm/kN passes"
+  },
+  "18": {
+   "perfect_parts": {
+    "mm_per_kN_per_dowel": 1.369,
+    "travel_mm": 13.7
+   },
+   "all_tolerances": {
+    "mm_per_kN_per_dowel": 16.325,
+    "travel_mm": 163.7
+   }
+  },
+  "20": {
+   "perfect_parts": {
+    "mm_per_kN_per_dowel": 0.895,
+    "travel_mm": 8.1
+   },
+   "all_tolerances": {
+    "mm_per_kN_per_dowel": 1.695,
+    "travel_mm": 15.3
+   }
+  },
+  "24": {
+   "perfect_parts": {
+    "mm_per_kN_per_dowel": 0.645,
+    "travel_mm": 4.9
+   },
+   "all_tolerances": {
+    "mm_per_kN_per_dowel": 0.971,
+    "travel_mm": 7.3
+   }
+  },
+  "graded_for_comparison": {
+   "20_spare0.2": {
+    "any_k": 1.223,
+    "first_row_travel_mm": 5.6
+   },
+   "24_spare0.05": {
+    "any_k": 1.465,
+    "first_row_travel_mm": 5.0
+   }
+  }
+ },
+ "groove_bond": {
+  "assumed_bond": {
+   "load_carried_by_bond": 0.997,
+   "largest_bond_stress_MPa": 48.7,
+   "chord_load_when_bond_reaches_2.662MPa_kN": 9.9,
+   "first_row_slip_mm": 0.097
+  },
+  "ten_times_softer": {
+   "load_carried_by_bond": 0.986,
+   "largest_bond_stress_MPa": 17.1,
+   "chord_load_when_bond_reaches_2.662MPa_kN": 28.1,
+   "first_row_slip_mm": 0.342
+  }
+ },
+ "hardware": {
+  "load_per_dowel_kN": 11.278,
+  "rows": [
+   {
+    "row": 1,
+    "compliance_mm_per_kN": 0.26217,
+    "rate_kN_per_mm": 3.81,
+    "travel_at_ultimate_mm": 2.957,
+    "stored_energy_J": 16.67
+   },
+   {
+    "row": 2,
+    "compliance_mm_per_kN": 0.19663,
+    "rate_kN_per_mm": 5.09,
+    "travel_at_ultimate_mm": 2.218,
+    "stored_energy_J": 12.51
+   },
+   {
+    "row": 3,
+    "compliance_mm_per_kN": 0.14045,
+    "rate_kN_per_mm": 7.12,
+    "travel_at_ultimate_mm": 1.584,
+    "stored_energy_J": 8.93
+   },
+   {
+    "row": 4,
+    "compliance_mm_per_kN": 0.09363,
+    "rate_kN_per_mm": 10.68,
+    "travel_at_ultimate_mm": 1.056,
+    "stored_energy_J": 5.95
+   },
+   {
+    "row": 5,
+    "compliance_mm_per_kN": 0.05618,
+    "rate_kN_per_mm": 17.8,
+    "travel_at_ultimate_mm": 0.634,
+    "stored_energy_J": 3.57
+   },
+   {
+    "row": 6,
+    "compliance_mm_per_kN": 0.02809,
+    "rate_kN_per_mm": 35.6,
+    "travel_at_ultimate_mm": 0.317,
+    "stored_energy_J": 1.79
+   },
+   {
+    "row": 7,
+    "compliance_mm_per_kN": 0.00936,
+    "rate_kN_per_mm": 106.8,
+    "travel_at_ultimate_mm": 0.106,
+    "stored_energy_J": 0.6
+   },
+   {
+    "row": 8,
+    "compliance_mm_per_kN": 0.0,
+    "rate_kN_per_mm": null,
+    "travel_at_ultimate_mm": 0.0,
+    "stored_energy_J": 0.0
+   }
+  ],
+  "identical_springs_in_series": {
+   "counts": [
+    28,
+    21,
+    15,
+    10,
+    6,
+    3,
+    1,
+    0
+   ],
+   "total_per_line": 84,
+   "rate_each_kN_per_mm": 106.8,
+   "travel_each_mm": 0.1056
+  },
+  "disc_16x8.2x0.9_load_at_0.75h0_kN": 1.01,
+  "nested_needed_for_M8_size": 12,
+  "disc_50x25.4x3": {
+   "load_at_0.75h0_kN": 11.98,
+   "catalogue_kN": 12.0,
+   "travel_at_load_mm": 0.773,
+   "discs_per_row": [
+    8,
+    7,
+    2,
+    4,
+    5,
+    3,
+    0,
+    0
+   ],
+   "singles_pairs_triples": [
+    [
+     3,
+     1,
+     1
+    ],
+    [
+     2,
+     1,
+     1
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "stack_height_mm": [
+    29.5,
+    25.4,
+    8.2,
+    14.2,
+    17.2,
+    10.1,
+    0.0,
+    0.0
+   ],
+   "peak_with_these_stacks": {
+    "5.34": 1.032,
+    "20.00": 1.105,
+    "100.00": 1.377
+   }
+  },
+  "energy_first_row_per_dowel_J": 16.67,
+  "least_steel_cm3_at_800MPa_uniform_stress": 10.7,
+  "elastomer_ring": {
+   "bearing_MPa_on_8x20": 70.5,
+   "wall_mm_for_15pct_strain": 19.7
+  },
+  "uniform_sleeve_for_1.021": {
+   "compliance_mm_per_kN": 7.567,
+   "travel_mm": 85.3
+  }
+ }
+}

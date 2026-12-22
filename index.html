@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CF World</title>
+<meta name="claude:search" content="An interactive showcase of nine carbon fiber research projects: a folding lattice mast, sleeved bolt rows, warping laminates, concrete strengthening, bond sensing, floors, wall panels and duct generators. Readers move sliders and five of the engineering calculations rerun in the browser. Designs that fail are listed. Dark carbon look with live 3D models, a cobalt blue band and a white band.">
+<meta name="description" content="Nine carbon fiber projects from ASKA Physical, with five live calculations and an open list of what fails.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#top">ASKA Physical</a>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#fold">Fold</a><a href="#anchor">Anchor</a><a href="#laminate">Laminate</a><a href="#concrete">Concrete</a><a href="#sensing">Sensing</a><a href="#buildings">Buildings</a><a href="#fails">What fails</a><a href="#rig">Rig tests</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-label="Folding mast">
+  <canvas id="c-hero" role="img" aria-label="Three-dimensional model of a woven carbon truss mast. It folds until its joints sit in the same pattern as a stack of cannonballs."></canvas>
+  <div class="hero-text">
+    <h1>A carbon mast that folds into a stack of cannonballs</h1>
+    <p>No bar bends, and no cable stretches on the way. It is one of nine carbon fiber projects at ASKA Physical. Five of the calculations run live on this page and the rest are printed results. Nothing here has been built or load tested yet.</p>
+  </div>
+  <div class="hero-dock">
+    <button id="hero-play" type="button">Pause</button>
+    <label class="range"><span>Fold</span><input id="hero-fold" type="range" min="0" max="1000" value="0" aria-label="Fold the mast"></label>
+    <output class="fig" for="hero-fold" aria-live="off"><b id="hero-fill">22.3%</b><span>of space filled, if each joint were a ball as wide as a bar is long. The limit is 74.05%.</span></output>
+  </div>
+</section>
+
+<section id="fold" class="band">
+  <div class="head">
+    <h2>Cut the mast at 45° through the lattice and it stows at 51% of its length, not 72%</h2>
+    <div>
+      <p>The usual choice is to run the mast along the cube edge. But the bars are graded so that a large block of this lattice is equally stiff in every direction, so the edge has no special claim. The fold does have a favorite direction, and it is not the edge.</p>
+      <p>Both masts below come from the same lattice, start at the same length and fold by the same motion. A slender mast is not a large block, so the 45° cut has a price. It is worked out below.</p>
+    </div>
+  </div>
+  <div class="stage two">
+    <canvas id="c-fold" role="img" aria-label="Two masts of equal open length folding together. The one cut at 45 degrees becomes much shorter."></canvas>
+    <p class="tag" id="tag-a"><b id="len-a">100%</b> along the cube edge</p>
+    <p class="tag" id="tag-b"><b id="len-b">100%</b> cut at 45°, along [0&nbsp;1&nbsp;1]</p>
+  </div>
+  <div class="controls">
+    <label class="range"><span>Fold</span><input id="fold-s" type="range" min="0" max="1000" value="300"></label>
+    <fieldset class="seg" id="route"><legend>Route</legend>
+      <label><input type="radio" name="route" id="r-turn" value="turn"><span>Turn first</span></label><label><input type="radio" name="route" id="r-direct" value="direct" checked><span>Straight in</span></label></fieldset>
+    <label class="check"><input id="fold-balls" type="checkbox"> Show the packing balls</label>
+    <p class="note" id="fold-note" aria-live="polite"></p>
+  </div>
+
+  <div class="cols duo">
+    <article>
+      <h3>Turn first, and no cable stretches</h3>
+      <p>Twelve carbon cables brace each cell. On our first fold, two of them must get <strong class="bad">13.2% longer</strong> on the way in. Even the stretchiest carbon we use breaks at about 2%, so with fixed cables that route jams. Red cables in the drawing are past their open length.</p>
+      <p>There is another way in. Turn every octahedron together by 60°, then close. It ends in exactly the same packed state, and <strong>no cable is ever longer than when open</strong>. The turn is settled by algebra and the closing by a bounded numerical check.</p>
+      <p><a href="https://github.com/aska-physical/cf-world/tree/main/research/turn-first">Proof, code and tests</a></p>
+    </article>
+    <article>
+      <h3>Pins or ball joints make two different masts</h3>
+      <p>Tight cables alone do not hold this mast open. They push the octahedra to turn. But going straight in, each link swings 90° in one flat plane, so its ends can be plain pins, and those pins block the turn. In a free-standing mast of 2&nbsp;×&nbsp;2&nbsp;×&nbsp;5 cells the loose motions drop from <strong>18 to none</strong> with no extra struts: two per bay, plus eight that clamping the base would also stop. The 45° cut is held the same way.</p>
+      <p>The price is that two cables in twelve must be let out to fold it. With ball joints every cable keeps its length, but something has to lock the turn. We counted motions here, not stiffness, and slack in the pins could still leave it soft.</p>
+    </article>
+    <article id="turned-cost">
+      <h3>What the 45° cut costs</h3>
+      <p>We recut the 5&nbsp;m boom at the same width and the same mass of bars. At 45° it stows in 2.54&nbsp;m instead of 3.59 and keeps <strong>88% of its bending stiffness</strong>. The price is in the cables, which need about 4.2&nbsp;times the pretension, in twist, where 63% of the stiffness is left, and in parts: 3.5&nbsp;times as many cells. A coarser version, like the one drawn above, has nearly as few parts as today’s and keeps 79%, but its cables need 7.8&nbsp;times the pretension.</p>
+      <p>A steeper cut stows at 46%, but it keeps only 39% of the bending stiffness and its struts go over their limit.</p>
+      <p><a href="https://github.com/aska-physical/cf-world/tree/main/research/turned-mast">Study and code</a></p>
+    </article>
+    <article>
+      <h3>Masts already built stow far smaller</h3>
+      <div class="bars" id="stow" role="group" aria-label="Stowed length as a share of deployed length"></div>
+      <p class="small">Stowed length as a share of deployed length. Ours are bare geometry with no hinges, end fittings or canister. Sources: <a href="https://www.jpl.nasa.gov/nmp/st8/tech_papers/AIAA%202005-18840-McEachen-SAILMAST.pdf">SAILMAST</a>, <a href="https://ntrs.nasa.gov/citations/20000053500">Shuttle radar mast</a>, <a href="https://www.northropgrumman.com/what-we-do/space/mission-enabling-products/deployables">Station FAST Mast</a>.</p>
+    </article>
+  </div>
+  <p class="small wide">The framework is not ours. Borcea and Streinu <a href="https://doi.org/10.1177/1081286520948116">described it</a> with a different link length, in a paper mainly about the flat version. Crystallographers know the turn as a <a href="https://doi.org/10.1103/PhysRevB.74.134302">rigid unit mode</a>. <a href="https://www.osti.gov/servlets/purl/1305867">Messner</a> pointed out in 2016 that a truss lattice this evenly stiff can be turned for free. The straight-in fold was worked out in <a href="https://github.com/Foundation-0/incentre-lattices">incentre-lattices</a>. We have not settled whether either fold was published before. If you know of it, tell us.</p>
+
+  <div class="spec">
+    <h3>The 5&nbsp;m boom on paper, along the cube edge</h3>
+    <dl id="boom"></dl>
+    <p class="small">These hold only with the cables tight and the loose motions stopped. Bars only: the struts are about 52&nbsp;mm long, so real joints could add a large share of the mass, and joint slop is not modeled. The bars are K13D2U pitch fiber. Their compression limit is an assumed strength of 350&nbsp;MPa, not buckling. <a href="https://github.com/aska-physical/cfrp-masts/pull/9">Corrected figures, cfrp-masts pull request 9</a></p>
+  </div>
+</section>
+
+<section id="anchor" class="band blue">
+  <div class="head">
+    <h2>Soften the front rows and every dowel carries the same load</h2>
+    <div>
+      <p>Fix a carbon strip to a beam with ten rows of two dowels and the first row takes the most, because the strip stretches between rows. How much more depends on the stiffness of a dowel in its hole. We have not measured ours. Approvals for bonded 8&nbsp;mm anchor rods imply anything from about 1.4&nbsp;kN/mm (<a href="https://gbr.sika.com/dam/dms/gb01/x/ETA%20Sika%20AnchorFix-3030%2017-0694%20Bonded%20Injection%20Type%20Anchor%20for%20Cracked%20and%20Uncracked%20Concrete.pdf">Sika</a>) to 17&nbsp;kN/mm (<a href="https://www.promozioneacciaio.it/eta/ASSET_DOC_13313268.pdf">Hilti</a>).</p>
+      <p>So put a soft sleeve around each dowel, softest at the loaded end. From the first row to the last, the give of the sleeves runs in proportion to 45,&nbsp;36,&nbsp;28,&nbsp;21,&nbsp;15,&nbsp;10,&nbsp;6,&nbsp;3,&nbsp;1,&nbsp;0. The split comes out even whatever the dowel stiffness is, as long as the dowels match each other and nothing but the strip strains the concrete.</p>
+    </div>
+  </div>
+  <div class="split">
+    <div class="rows" id="rows" role="img" aria-label="Load on each dowel row"></div>
+    <form class="panel" id="anchor-form">
+      <fieldset class="seg"><legend>Dowels</legend>
+        <label><input type="radio" name="dowels" id="d16" value="8"><span>16</span></label><label><input type="radio" name="dowels" id="d18" value="9"><span>18</span></label><label><input type="radio" name="dowels" id="d20" value="10" checked><span>20</span></label></fieldset>
+      <div class="range"><span><label for="kd">Dowel stiffness, unmeasured</label> <output id="kd-out" for="kd" aria-live="off"></output></span><input id="kd" type="range" min="-10" max="20" step="1" value="7"></div>
+      <label class="check"><input id="sleeves" type="checkbox"> Fit the graded sleeves</label>
+      <label class="check"><input id="extra" type="checkbox"> Add 0.2&nbsp;mm/kN of extra give to every dowel</label>
+      <div class="range"><span><label for="scatter">Dowels differ from average by up to</label> <output id="sc-out" for="scatter" aria-live="off"></output></span><input id="scatter" type="range" min="0" max="30" step="1" value="0"></div>
+      <p class="verdict" id="anchor-verdict" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="cols three">
+    <article><h3>Why a triangle</h3><p>Between two rows the strip carries the load of every row behind it. For equal shares those stretches add up as 1, then 1+2, then 1+2+3. The sleeves give back exactly that much slip, so the dowel stiffness drops out of the equations.</p></article>
+    <article><h3>What it takes for real</h3><p>Sleeves alone do not save 16 dowels: if the dowels differ by 1.2 to 1.6%, the margin is gone. Twenty dowels with the graded sleeves and 0.2&nbsp;mm/kN of extra give hold at 1.22 times average, against a limit of 1.276. That is with every tolerance at its worst at once: dowels ±10%, sleeves ±5%, strip ±2%, 0.05&nbsp;mm of slack, and 200&nbsp;microstrain of concrete movement either way.</p><p>Bending can still break it. If the beam cracks through the anchor, our rough estimate is that every dowel needs 0.4&nbsp;mm/kN. The end you jack from needs a different schedule. The first row moves 5.6&nbsp;mm plus the dowel’s own slip. The anchor is 2&nbsp;m long at each end with the strip unglued, which leaves about 1.6&nbsp;m at full force on our 6&nbsp;m beam. We have not rechecked the beam that way, or found a sleeve that fits the groove. <a href="https://github.com/aska-physical/cf-world/tree/main/research/sleeved-anchor">Study and code</a></p></article>
+    <article><h3>Who got near it first</h3><p>In 1944 <a href="https://ntrs.nasa.gov/citations/19990054354">Vogt</a> showed that tapered plates can load every bolt equally, and called it hardly practicable. Empa graded the stiffness of <a href="https://doi.org/10.1007/s13369-012-0185-6">carbon cable anchorages</a> in the 1990s. A <a href="https://patents.google.com/patent/US9157462B2/en">Mitsubishi patent</a> puts softer sleeves on the outer bolts, and <a href="https://research.chalmers.se/publication/508768/file/508768_Fulltext.pdf">Chalmers</a> built a graded-spring jacking tool for carbon strips.</p><p>We did not find the triangle rule written down, but it follows from standard joint analysis. Equal load is not always the best target either: a <a href="https://patents.google.com/patent/US4579475A/en">NASA patent</a> unloads the critical row on purpose. And with room for 24 dowels, one identical soft spring at every dowel does almost as well.</p></article>
+  </div>
+</section>
+
+<section id="laminate" class="band">
+  <div class="head">
+    <h2>Stack a laminate and watch it warp</h2>
+    <p>Cool most unsymmetric laminates from the cure and they bend themselves. A small cross-ply disc makes a saddle. Past a radius of 28.4&nbsp;mm this one has two stable shapes instead, each nearer to a cylinder as the disc grows, and it will snap from one to the other. Change the plies and the size, then snap it.</p>
+  </div>
+  <div class="lab">
+    <div class="stage"><canvas id="c-disc" role="img" aria-label="Cured shape of the laminate disc"></canvas><p class="tag" id="disc-tag" aria-live="polite"></p></div>
+    <div class="lab-side">
+      <fieldset><legend>Plies, top to bottom. Tap one to turn it 15°.</legend><div id="stack"></div>
+        <div class="btns"><button type="button" id="ply-add">Add ply</button><button type="button" id="ply-del">Remove ply</button></div></fieldset>
+      <fieldset><legend>Start from</legend><div class="btns" id="presets"></div></fieldset>
+      <div class="range"><span><label for="radius">Disc radius</label> <output id="rad-out" for="radius" aria-live="off"></output></span><input id="radius" type="range" min="10" max="60" value="50"></div>
+      <button type="button" class="big" id="snap">Snap it</button>
+    </div>
+    <div class="lab-data">
+      <figure><svg id="polar" role="img" aria-label="Stiffness of the laminate in every direction"></svg><figcaption>In-plane stiffness by direction, GPa, with the laminate held flat</figcaption></figure>
+      <dl id="lam-out"></dl>
+    </div>
+  </div>
+  <p class="small wide">T300/5208 plies, 0.125&nbsp;mm each, cooled 150&nbsp;K. Classical lamination theory with one uniform curvature over the disc and moderate rotations, so edges, moisture, viscoelastic relaxation and tool contact are left out. Hyer <a href="https://doi.org/10.1177/002199838101500207">measured the effect</a> and <a href="https://doi.org/10.1177/002199838101500401">explained it</a> in 1981, and <a href="https://doi.org/10.1098/rspa.2006.1750">Seffen</a> later treated shells with one uniform curvature. Hyer assumed no in-plane shear and found a critical side of <a href="https://ntrs.nasa.gov/citations/19810011656">35&nbsp;mm</a> for a square plate. With his inputs and assumption <a href="https://github.com/aska-physical/cf-world/tree/main/research/cured-shape">our method</a> gives 34.7. The disc above is allowed to shear, which delays the snap: a square treated the same way would need a side of about 52&nbsp;mm. His plates were 100 and 150&nbsp;mm, so they do not show which is closer. A 45&nbsp;mm plate would: it snaps if he is right and stays a saddle if we are.</p>
+</section>
+
+<section id="concrete" class="band peel">
+  <div class="head">
+    <h2>The design guide caps two glued plies at about a fifth of the carbon’s strain</h2>
+    <p>ACI&nbsp;440.2R holds this strip to about 0.35% strain, because cracks in the beam start to peel it off beyond that. Set the same carbon in slots, which is called near-surface mounting, and hold its ends, and concrete crushing governs instead. That is not settled. By our numbers the groove is stressed to 4.1&nbsp;MPa against a cap of 2.7, so it needs stitches across it, and stitches of bare carbon fail. That is why the dowels above matter.</p>
+  </div>
+  <div class="split even">
+    <div>
+      <h3>Share of the carbon’s breaking strain in use at failure</h3>
+      <div class="bars tall" id="used"></div>
+      <p class="small">240&nbsp;mm² of T1100G on a 300&nbsp;×&nbsp;600&nbsp;mm beam in 35&nbsp;MPa concrete, ACI&nbsp;440.2R-17, breaking strain taken as 1.9%. Two narrow stacked plies are close to the worst glued layout; one wide ply does better. The slotted figure assumes no debonding. <a href="https://github.com/aska-physical/cfrp-truss">cfrp-truss</a></p>
+      <h3>By the code formula, a bigger dowel makes a weaker anchor</h3>
+      <div class="bars tall" id="dowel"></div>
+      <p class="small">Bond strength of a group of twelve at 45° in a 300&nbsp;mm wide beam. The number and spacing stay the same, so the edges and the neighboring dowels cut the bond area short, and doubling the diameter loses 44%. Bare carbon dowels at this size then fail in shear on paper, so the current design uses 8&nbsp;mm steel bolts, kept electrically apart from the carbon so they do not corrode. The carbon’s shear strength is assumed: 75&nbsp;MPa, an interlaminar value. A direct shear test would probably give more. <a href="https://github.com/aska-physical/cfrp-truss/pull/8">Pull request 8</a></p>
+    </div>
+    <div>
+      <h3>Four corners pass. The middle fails.</h3>
+      <p>A supplier’s strip varies in thickness and stiffness. A common check is to run the four corners. Here all four pass and a point between them does not. Debonding governs everywhere in the box. A thicker or stiffer strip carries more force, but the guide lets it stretch less, and the two effects do not cancel in the middle.</p>
+      <div class="heat"><canvas id="heat" role="img" tabindex="0" aria-label="Margin over the tolerance box. Use the arrow keys to move the point. All four corners are positive; a diagonal trench through the middle is negative."></canvas><p id="heat-out" aria-live="polite"></p></div>
+      <p class="small">We picked the demand to expose the effect, and the miss is about 0.001&nbsp;kip-ft, far too small to matter on this beam. The lesson is the method: our <a href="https://github.com/aska-physical/cfrp-strengthening">interval proof</a> covers every point in the box, where corner checks cover four.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sensing" class="band">
+  <div class="head">
+    <h2>Use the carbon as an electrode and test the bond under it</h2>
+    <p>Send a small current through the bondline at several frequencies and it traces an arc. Water should shrink the arc and a debond should open it. The shapes below are our assumptions, not measurements. What we have worked out is how few frequencies you need and what will spoil the reading. The <a href="https://github.com/aska-physical/impedence-analyzers">bond sensing repository</a> has the working.</p>
+  </div>
+  <div class="split">
+    <figure><svg id="cole" role="img" aria-label="Three assumed impedance arcs: bonded, wet and debonded"></svg>
+      <div class="range"><span><label for="hz">Frequency</label> <output id="hz-out" for="hz" aria-live="off"></output></span><input id="hz" type="range" min="20" max="70" value="50"></div></figure>
+    <dl class="facts">
+      <div><dt>7</dt><dd>well-placed frequencies are enough to solve for the whole arc, on made-up data without noise. Fifty would still average out more noise</dd></div>
+      <div><dt class="bad">14.8×</dt><dd>too high: the resistivity you get on a 2&nbsp;mm laminate from the thick-body formula for four contacts at the corners of a 25&nbsp;mm square, because it assumes endlessly deep material. Real plies also conduct far better along the fiber than across it</dd></div>
+      <div><dt class="bad">2 wires</dt><dd>cannot separate the resistance of the contacts from the resistance at the ends of the arc. Four wires avoid most of this</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="buildings" class="band">
+  <div class="head"><h2>A little carbon in floors, walls and ducts</h2><p>Three projects use it to take out something else: concrete, heat loss and wiring.</p></div>
+  <div class="cols three pics">
+    <article><svg viewBox="0 0 360 200" id="p-floor" role="img" aria-label="Section through a thin vaulted floor with a collar at the column">
+        <path d="M0 40H360V58C300 58 228 66 204 112H156C132 66 60 58 0 58Z" fill="#8b939e"/><path d="M156 112H204V200H156Z" fill="#5d646e"/>
+        <path d="M20 58L52 40L84 60L112 40L140 84M340 58L308 40L276 60L248 40L220 84" fill="none" stroke="#101113" stroke-width="4"/><path d="M0 104H150M210 104H360" stroke="#3f74ff" stroke-width="5"/>
+        <path d="M140 84L160 112M220 84L200 112" stroke="#ff6a48" stroke-width="6"/><path d="M16 34V10M44 34V10M72 34V10M100 34V10M128 34V10" stroke="#f1f3f5" stroke-width="2"/><path d="M11 24l5 10 5-10zM39 24l5 10 5-10zM67 24l5 10 5-10zM95 24l5 10 5-10zM123 24l5 10 5-10z" fill="#f1f3f5"/>
+        <text x="232" y="28" fill="#a9b0b9" font-size="14">no load this side</text><text x="16" y="128" fill="#a9b0b9" font-size="14">tie</text><text x="216" y="140" fill="#ff6a48" font-size="14">collar overstressed</text></svg>
+      <h3>Floors</h3><p>A thin concrete vault, tied with memory steel and carbon, uses <strong>76% less concrete</strong> than a 310&nbsp;mm post-tensioned slab. Its column collar passes at 80% under even load and <strong class="bad">fails at 107%</strong> under patchy load. With load on half a span, the thrust line also runs up to 55.9&nbsp;mm off center, well outside the middle third of the rib, so the concrete cracks. Fixing both will give back some of the saving.</p><p>Carbon also braces the duct openings in the ribs, but a 200&nbsp;mm duct does not fit yet where we checked. It needs 296&nbsp;mm and has 60.</p><p><a href="https://github.com/aska-physical/funi-floors">funi-floors</a></p></article>
+    <article><svg viewBox="0 0 360 200" id="p-wall" role="img" aria-label="Wall panel section with two concrete skins tied by diagonal carbon grid">
+        <path d="M0 24H360V62H0Z" fill="#8b939e"/><path d="M0 146H360V176H0Z" fill="#8b939e"/><path d="M0 62H360V146H0Z" fill="#2a2e35"/>
+        <path d="M-20 162L98 43L216 162L334 43L380 90M-20 43L98 162L216 43L334 162L380 116" fill="none" stroke="#101113" stroke-width="7"/><path d="M-20 162L98 43L216 162L334 43L380 90M-20 43L98 162L216 43L334 162L380 116" fill="none" stroke="#a9b0b9" stroke-width="1.5"/>
+        <text x="12" y="48" fill="#101113" font-size="14">concrete</text><text x="12" y="166" fill="#101113" font-size="14">concrete</text><path d="M117 93h80v22h-80zM234 118h84v22h-84z" fill="#2a2e35"/><text x="157" y="109" text-anchor="middle" fill="#f1f3f5" font-size="14">insulation</text><text x="276" y="134" text-anchor="middle" fill="#f1f3f5" font-size="14">carbon grid</text></svg>
+      <h3>Data hall walls</h3><p>Two concrete skins with insulation between them need ties, and steel ties leak heat. In the same wall, a 45° carbon grid cuts the heat loss to about <strong>a fifth</strong> of what steel pins give if the wall is thick, and a bit over a third if it is thin. The repository says 17.5 times, but that compares walls with different insulation.</p><p>Carbon-grid panels are not new. <a href="https://compositesworld.com/articles/higher-performance-in-precast-concrete-with-cfrp">AltusGroup</a> has sold them since about 2004.</p><p><a href="https://github.com/aska-physical/funi-frame">funi-frame</a></p></article>
+    <article><svg viewBox="0 0 360 200" id="p-reed" role="img" aria-label="Duct narrowing to a throat where a thin carbon reed flutters">
+        <path d="M0 0H360V26C270 26 262 62 200 62S110 26 0 26ZM0 200H360V174C270 174 262 138 200 138S110 174 0 174Z" fill="#8b939e"/>
+        <path d="M10 70C90 70 120 84 196 84M10 100H150M10 130C90 130 120 116 196 116" fill="none" stroke="#3f74ff" stroke-width="2.5"/>
+        <path d="M172 100C210 100 236 98 274 74M172 100C210 100 236 102 274 126" fill="none" stroke="#6d7681" stroke-width="2"/><path d="M172 100C206 100 238 98 276 88" fill="none" stroke="#f1f3f5" stroke-width="6"/><path d="M164 92h14v16h-14z" fill="#f1f3f5"/><path d="M270 78h14v18h-14z" fill="#ff6a48"/><path d="M300 74h26v52h-26z" fill="none" stroke="#a9b0b9" stroke-width="4"/>
+        <text x="12" y="60" fill="#a9b0b9" font-size="14">air</text><text x="252" y="192" fill="#101113" font-size="14">magnet and coil</text></svg>
+      <h3>Duct generators</h3><p>Six thin reeds, piezo film on a carbon core, flutter in the throat of an air duct and run a sensor: <strong>0.92&nbsp;mW</strong> in total at 4&nbsp;m/s for 2.2&nbsp;Pa of pressure, about 97% of it from magnets and coils. We assumed the tips swing as far as a 4&nbsp;mm stop. Piezo film alone makes 0.05&nbsp;mW and <strong class="bad">falls short</strong>. Our model also says the film supplies 85% of the reed’s bending stiffness, so the carbon has yet to earn its place.</p><p><a href="https://github.com/aska-physical/venturi-collars">venturi-collars</a></p></article>
+  </div>
+</section>
+
+<section id="fails" class="band peel">
+  <div class="head"><h2>What fails today</h2><p>Most of the projects carry checks that must fail, to prove the checker can say no. These are different. These are designs we wanted to work.</p></div>
+  <table class="stack" id="fail-table"><thead><tr><th>Design</th><th>What happens</th><th>Result against limit</th><th>Where it stands</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="rig" class="band">
+  <div class="head"><h2>What we would put on a rig first</h2><p>These are the tests most likely to prove us wrong, in the order we would run them, with what we expect to see.</p></div>
+  <ol class="tests" id="tests"></ol>
+  <p class="ask">If you have built with carbon for a living, you already know which of these will surprise us. Tell us where the model is naive: <a href="https://github.com/aska-physical/cf-world/issues">open an issue</a>.</p>
+</section>
+
+<section id="index" class="band blue">
+  <div class="head"><h2>All nine projects</h2><p>Each one is a public repository with scripts that recompute its own claims. Some front pages still show older numbers that we now know are wrong, such as a 1.51&nbsp;m stowed boom and bare carbon dowels that pass. Where an open pull request corrects a number, this page uses the correction.</p></div>
+  <ul class="index" id="projects"></ul>
+</section>
+</main>
+
+<footer class="band">
+  <p>ASKA Physical. <a href="https://physical.askaconsult.com">physical.askaconsult.com</a> and <a href="https://github.com/aska-physical">github.com/aska-physical</a></p>
+  <p class="small">Research calculations. Not for construction. The source of each fixed figure is in <a href="https://github.com/aska-physical/cf-world/blob/main/data/page.json">page.json</a>. The limits of each project’s claims are in <a href="https://github.com/aska-physical/cf-world/blob/main/data/claims.json">claims.json</a>.</p>
+</footer>
+
+<script src="js/models.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>

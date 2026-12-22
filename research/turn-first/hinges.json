@@ -1,0 +1,82 @@
+{
+  "evidence": "first-order calculation; no stiffness, no test",
+  "loose_motions": {
+    "2x2x2": {
+      "ball_joints_and_cables": 12,
+      "cables": 24,
+      "cells": 8,
+      "least_over_most_pull_with_pins": 1.0,
+      "pins_and_cables": 0,
+      "pins_without_cables": 4
+    },
+    "2x2x3": {
+      "ball_joints_and_cables": 14,
+      "cables": 44,
+      "cells": 12,
+      "least_over_most_pull_with_pins": 1.0,
+      "pins_and_cables": 0,
+      "pins_without_cables": 5
+    },
+    "2x2x5": {
+      "ball_joints_and_cables": 18,
+      "cables": 84,
+      "cells": 20,
+      "least_over_most_pull_with_pins": 1.0,
+      "pins_and_cables": 0,
+      "pins_without_cables": 7
+    },
+    "2x2x8": {
+      "ball_joints_and_cables": 24,
+      "cables": 144,
+      "cells": 32,
+      "least_over_most_pull_with_pins": 1.0,
+      "pins_and_cables": 0,
+      "pins_without_cables": 10
+    },
+    "3x3x3": {
+      "ball_joints_and_cables": 18,
+      "cables": 144,
+      "cells": 27,
+      "least_over_most_pull_with_pins": 1.0,
+      "pins_and_cables": 0,
+      "pins_without_cables": 7
+    },
+    "cut45 2x3, 4 layers": {
+      "ball_joints_and_cables": 16,
+      "cables": 44,
+      "cells": 12,
+      "least_over_most_pull_with_pins": 0.4422,
+      "pins_and_cables": 0,
+      "pins_without_cables": 6
+    },
+    "cut45 2x3, 8 layers": {
+      "ball_joints_and_cables": 24,
+      "cables": 108,
+      "cells": 24,
+      "least_over_most_pull_with_pins": 0.2968,
+      "pins_and_cables": 0,
+      "pins_without_cables": 10
+    },
+    "cut45 3x4, 4 layers": {
+      "ball_joints_and_cables": 22,
+      "cables": 120,
+      "cells": 24,
+      "least_over_most_pull_with_pins": 1.0,
+      "pins_and_cables": 0,
+      "pins_without_cables": 8
+    },
+    "cut45 3x4, 8 layers": {
+      "ball_joints_and_cables": 30,
+      "cables": 288,
+      "cells": 48,
+      "least_over_most_pull_with_pins": 0.4829,
+      "pins_and_cables": 0,
+      "pins_without_cables": 12
+    }
+  },
+  "must_fail_controls_rejected": {
+    "a_single_column_is_held_too": true,
+    "pins_alone_are_enough": true
+  },
+  "schema": "cf-world.hinges.v1"
+}
