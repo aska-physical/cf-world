@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>CF World</title>
-<meta name="claude:search" content="An interactive showcase of nine carbon fiber research projects: a folding lattice mast, sleeved bolt rows, warping laminates, concrete strengthening, bond sensing, floors, wall panels and duct generators. Readers move sliders and five of the engineering calculations rerun in the browser. Designs that fail are listed. Dark carbon look with live 3D models, a cobalt blue band and a white band.">
-<meta name="description" content="Nine carbon fiber projects from ASKA Physical, with five live calculations and an open list of what fails.">
+<meta name="claude:search" content="An interactive showcase of nine carbon fiber research projects: a folding lattice mast, sleeved bolt rows, warping laminates, concrete strengthening, curved soffits, square corners, bridge girders, bond sensing, floors, wall panels and duct generators. Readers move sliders and nine of the engineering calculations rerun in the browser. Designs that fail are listed. Dark carbon look with live 3D models of cut concrete and carbon.">
+<meta name="description" content="Nine carbon fiber projects from ASKA Physical, with nine live calculations and an open list of what fails.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -13,7 +13,7 @@
 <header class="top">
   <a class="mark" href="#top">ASKA Physical</a>
   <nav class="scroll" aria-label="Sections">
-    <a href="#fold">Fold</a><a href="#anchor">Anchor</a><a href="#laminate">Laminate</a><a href="#concrete">Concrete</a><a href="#sensing">Sensing</a><a href="#buildings">Buildings</a><a href="#fails">What fails</a><a href="#rig">Rig tests</a>
+    <a href="#fold">Fold</a><a href="#anchor">Anchor</a><a href="#laminate">Laminate</a><a href="#concrete">Concrete</a><a href="#curves">Curves</a><a href="#corners">Corners</a><a href="#bridges">Bridges</a><a href="#sensing">Sensing</a><a href="#buildings">Buildings</a><a href="#fails">What fails</a><a href="#rig">Rig tests</a>
   </nav>
 </header>
 
@@ -23,7 +23,7 @@
   <canvas id="c-hero" role="img" aria-label="Three-dimensional model of a woven carbon truss mast. It folds until its joints sit in the same pattern as a stack of cannonballs."></canvas>
   <div class="hero-text">
     <h1>A carbon mast that folds into a stack of cannonballs</h1>
-    <p>No bar bends, and no cable stretches on the way. It is one of nine carbon fiber projects at ASKA Physical. Five of the calculations run live on this page and the rest are printed results. Nothing here has been built or load tested yet.</p>
+    <p>No bar bends, and no cable stretches on the way. It is one of nine carbon fiber projects at ASKA Physical. Nine of the calculations run live on this page and the rest are printed results. Nothing here has been built or load tested yet.</p>
   </div>
   <div class="hero-dock">
     <button id="hero-play" type="button">Pause</button>
@@ -158,6 +158,126 @@
   </div>
 </section>
 
+<section id="curves" class="band">
+  <div class="head">
+    <h2>Carbon can follow a hollow curve, but average pull is the wrong thing to check</h2>
+    <div>
+      <p>A strip under load wants to run straight, so on a hollow soffit it pulls away from the concrete. The usual check divides the strip’s tension by the radius and compares that with concrete strength. In <a href="https://www.mdpi.com/2075-5309/16/3/684">published tests</a> on beams curved 20&nbsp;mm per meter, plates let go at about 30% less strain than on flat beams, while the average pull was 0.22&nbsp;MPa. The concrete could take 3.5. It was also weaker than in the flat beams, which explains part of the drop.</p>
+      <p>So we asked something else. If a patch of strip is already loose, how long must it be before it peels the rest by itself? Make it longer and find out.</p>
+    </div>
+  </div>
+  <div class="split wideleft">
+    <div class="stage"><canvas id="c-curve" role="img" aria-label="A carbon strip glued under a hollow concrete soffit, with part of it lifted away"></canvas><p class="small" id="curve-scale"></p></div>
+    <form class="panel" id="curve-form">
+      <div class="range"><span><label for="hollow">Hollow under a 1&nbsp;m straightedge</label> <output id="hollow-out" for="hollow" aria-live="off"></output></span><input id="hollow" type="range" min="3" max="50" value="20"></div>
+      <fieldset class="seg" id="strip"><legend>Strip</legend>
+        <label><input type="radio" name="strip" id="s-one" value="78"><span>1 ply</span></label><label><input type="radio" name="strip" id="s-two" value="156"><span>2 plies</span></label><label><input type="radio" name="strip" id="s-plate" value="231" checked><span>Plate</span></label></fieldset>
+      <div class="range"><span><label for="strain">Strain in the strip</label> <output id="strain-out" for="strain" aria-live="off"></output></span><input id="strain" type="range" min="30" max="90" value="40"></div>
+      <div class="range"><span><label for="freed">Length already loose</label> <output id="freed-out" for="freed" aria-live="off"></output></span><input id="freed" type="range" min="20" max="1200" step="10" value="80"></div>
+      <label class="check"><input id="stitch" type="checkbox"> Stitch it down first, at half the shortest length that runs</label>
+      <p class="verdict" id="curve-verdict" aria-live="polite"></p>
+    </form>
+  </div>
+  <p class="small wide">This is old peeling theory applied to a loose patch: critical length = R&nbsp;√(8G/N), for radius R, strip tension N per width and peel energy G. We use G between 0.06 and 0.10&nbsp;N/mm, for weak and middling concrete. Our own numerical model lands within about 4% of it on gentle curves, and up to 27% below it on tight ones, so there we count the short end a quarter shorter. But <strong>no beam test we found confirms it</strong>, and these lengths are not anchor spacings. It assumes equal tension on both sides of the patch, which is not true at a crack. One ply is 0.34&nbsp;mm of dry fiber at 230&nbsp;GPa, and the plate is 1.4&nbsp;mm at 165&nbsp;GPa. <a href="https://github.com/aska-physical/cfrp-strengthening/tree/81b537838552a651fbd8085bc97223d204c8f326/studies/curved-soffits">Study, code and sources</a></p>
+  <div class="cols duo">
+    <article><h3>What a crew can do now</h3>
+      <p><strong>Fill the hollow flat first</strong>, then bond as usual. If you cannot, <strong>follow the curve and anchor the whole length</strong>. In <a href="https://www.quakewrap.com/frp%20papers/CFRPStrengtheningofConcreteBridgeswithCurvedSoffits.pdf">one published beam</a>, with a sheet laid up wet, glass-fiber spikes every 500&nbsp;mm brought the lost strength back. Nobody there tried it with a plate. If you can do neither, do not bond there. Either way an engineer has to size it.</p>
+      <p>This is not untouched ground. ACI 440.2R already asks for one of the first two once a soffit is hollow by 5&nbsp;mm over a meter, and it gives no spacing.</p></article>
+    <article><h3>A small beam can hide the problem</h3>
+      <p>A sagging beam flattens its own hollow. In those tests the beams curved 5&nbsp;mm per meter lost nothing. But their hollow was only 20&nbsp;mm deep, and by failure they had sagged 22 to 24&nbsp;mm. By our estimate about 90% of the curve or more was gone.</p>
+      <p>An older series had the same curvature over a 5&nbsp;m hollow. There the load fell by about 29% with a plate and 17% with a sheet, though the concrete was weaker too. Its authors call the 5&nbsp;mm limit unsafe.</p>
+      <p>A 1.5&nbsp;m deep bridge girder would lose only about 8% of the same curve. A lab beam that passes says little about the bridge.</p></article>
+    <article><h3>Same force, thinner and wider</h3>
+      <div class="bars" id="thin"></div>
+      <p class="small">Loose length that runs, for 50&nbsp;kN on a 10&nbsp;m radius. Spreading the carbon out halves the tension per width. Bending a thin strip to the curve is easy. Holding it there while the glue cures is the hard part.</p></article>
+    <article><h3>What would have to be invented</h3>
+      <p>A way to measure peel energy on site, so spacing can be worked out and not guessed. Stitches that go through a cured plate without cutting its fibers. In a wet sheet, spikes can already go in between plies. A rig that holds a strip under tension against a curve until the glue sets.</p>
+      <p>And a test that could kill our idea: blocks with a 3&nbsp;m radius, a plate 50&nbsp;mm wide and loose patches made on purpose. For middling concrete we predict that at 20&nbsp;kN a patch runs at about 139&nbsp;mm, and at 40&nbsp;kN at 91. The usual check says none ever will. Two older papers may already hold this theory, and we have not been able to read them.</p></article>
+  </div>
+</section>
+
+<section id="corners" class="band">
+  <div class="head">
+    <h2>There is a 34&nbsp;mm radius hiding in a 20&nbsp;mm chamfer</h2>
+    <div>
+      <p>Crews chamfer because carbon breaks over a square edge. People call it shear. The published corner tests describe fibers breaking in tension where the sheet bends hard and gets pressed. A chamfer does not remove the edge. It makes two.</p>
+      <p>Grind only those two edges, 2.8&nbsp;mm off each, and the sheet runs over one smooth curve. Check the cover first. That part is geometry. We found no test of a flat chamfer against a curve, so we cannot say how much strength it adds.</p>
+      <p>And if you cannot cut the corner at all, add the radius on the outside.</p>
+    </div>
+  </div>
+  <div class="split wideleft">
+    <div class="stage"><canvas id="c-corner" role="img" aria-label="Cut through a concrete corner with carbon laid round it"></canvas><p class="small">Carbon is drawn thicker than it is, and the nose runs out faster than it should. The dot is a corner bar. Drag to turn it.</p></div>
+    <form class="panel" id="corner-form">
+      <fieldset><legend>Outside corner</legend><div class="btns" id="outer"></div></fieldset>
+      <fieldset><legend>Inside corner</legend><div class="btns" id="inner"></div></fieldset>
+      <div class="range"><span><label for="nose">Radius</label> <output id="nose-out" for="nose" aria-live="off"></output></span><input id="nose" type="range" min="13" max="75" value="50"></div>
+      <div class="range"><span><label for="plies">Plies</label> <output id="plies-out" for="plies" aria-live="off"></output></span><input id="plies" type="range" min="1" max="4" value="2"></div>
+      <p class="verdict" id="corner-verdict" aria-live="polite"></p>
+    </form>
+  </div>
+  <p class="small wide">Forces are for plies of 0.167&nbsp;mm dry fiber at 238&nbsp;GPa, worked at 0.4% strain, with no friction. A sheet pulled to its rated strength pulls about four times harder. Not a design. <a href="https://github.com/aska-physical/cfrp-strengthening/tree/81b537838552a651fbd8085bc97223d204c8f326/studies/square-corners">Study, code and sources</a></p>
+  <div class="cols three">
+    <article><h3>How much radius is enough?</h3>
+      <svg id="radius-plot" role="img" aria-label="Share of coupon strength against corner radius. Yang 2004, strips over aluminum with no bond. One ply: 35% at a sharp corner, 49% at 13 mm, 56% at 25 mm, 69% at 51 mm. Two plies: 32, 52, 64 and 69%. Teng 2009, beams with 25 mm corners: 89% with sides unbonded and 71% bonded."></svg>
+      <p>ACI 440.2R asks for at least 13&nbsp;mm on an outside corner. How much more is worth having, nobody knows.</p>
+      <p class="small">Share of flat strength reached. <a href="https://sensorprod.com/wp-content/uploads/2023/09/wp_sep-2004-09.pdf">Yang</a> pulled strips over aluminum. <a href="https://typeset.io/pdf/behavior-of-rc-beams-shear-strengthened-with-bonded-or-4i9bb3dq6t.pdf">Teng</a> wrapped real beams and reports peak strain, not average stress, so the two do not compare directly. From 25&nbsp;mm up, Yang’s strips stopped breaking at the corner, yet stayed well below full strength.</p></article>
+    <article><h3>What a nose has to survive</h3>
+      <p>The sheet sits on the nose like a rider on a saddle and tries to split it. Bond both faces fully, or with two plies a 5&nbsp;mm tip has to carry about 26&nbsp;MPa of tension. Plain mortar cracks far below that. Even with 75&nbsp;mm bonded on each face the glue averages about 1.2&nbsp;MPa of shear, so an engineer has to set the length.</p>
+      <p>It must be stiff, at least about 2.4&nbsp;GPa for a 50&nbsp;mm radius. Mortar passes easily. Printed plastic only just passes, when new and cool. And where the nose runs out to the wall there is a small inside kink that wants an anchor.</p>
+      <p>Whether a thin nose works on a beam still needs a test. Thick stiff pads bonded over whole faces, under prestressed strips, have <a href="https://openaccess.city.ac.uk/23811/3/Manuscript-2020-1-10-FF-City-deposit%20.pdf">matched ground corners</a> on two small columns: 1360 against 1363&nbsp;kN.</p></article>
+    <article><h3>Who got here first</h3>
+      <p><a href="https://patents.google.com/patent/US6511727B1/en">Sika</a> drew a plastic rounding piece on a sharp corner, in a patent now listed as expired. <a href="https://patents.google.com/patent/CN106522577B/en">Guilin</a> holds one on slick corner blocks, listed as active in China. Texas researchers pinned inside corners at 45°, and Carleton bolted a pipe into them.</p>
+      <p>We did not find a rope run through behind an outside corner and splayed onto both faces. The closest is <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10649182/">Yardim and others</a>, who drilled carbon anchors into the faces of small columns at 42° and lapped the fans round the corners. That added 16 to 18% over the wrap alone. If you have, we would like to hear how the hole mouth held up.</p></article>
+  </div>
+</section>
+
+<section id="bridges" class="band peel">
+  <div class="head">
+    <h2>A second layer of carbon can take design strength away</h2>
+    <div>
+      <p>A truck clips a prestressed girder and cuts some strands. Carbon glued under the flange adds strength, but every added layer lets go at a lower strain. The girder then fails before its strands have stretched much, with little warning, and ACI 440.2R lowers the strength it allows for that. In this girder the second layer costs more than it adds.</p>
+      <p>Hold the carbon on until it breaks and the answer flips. Three layers would cover four cut strands. Some wrapped test girders got there, and others with similar wraps let go. In <a href="https://link.springer.com/content/pdf/10.1007/s40069-013-0053-0.pdf">one series</a>, closer wraps did not help. A way to get it every time would be worth more here than more carbon.</p>
+    </div>
+  </div>
+  <div class="split wideleft">
+    <div class="stage"><canvas id="c-girder" role="img" aria-label="Cut through a prestressed bridge girder showing its strands, with carbon under the bottom flange"></canvas><p class="small">AASHTO Type II girder under a deck. Cut strands are red. The bands round the flange are wraps. Carbon is drawn much thicker than it is. Drag to turn it.</p></div>
+    <form class="panel" id="girder-form">
+      <div class="range"><span><label for="lost">Strands cut</label> <output id="lost-out" for="lost" aria-live="off"></output></span><input id="lost" type="range" min="0" max="8" value="4"></div>
+      <div class="range"><span><label for="layers">Carbon layers</label> <output id="layers-out" for="layers" aria-live="off"></output></span><input id="layers" type="range" min="0" max="6" value="3"></div>
+      <p class="small">Design strength, as a share of the load it must carry</p>
+      <div class="bars" id="moment"></div>
+      <p class="verdict" id="girder-verdict" aria-live="polite"></p>
+    </form>
+  </div>
+  <p class="small wide">One made-up girder: 15.24&nbsp;m span, 34&nbsp;MPa concrete, 16 half-inch strands cut from the bottom row up, carbon 1.0&nbsp;mm thick and 406&nbsp;mm wide per layer. Design strength uses ACI 440.2R factors, including the one for carbon outdoors. Florida and AASHTO have their own rules, not worked here. Before factors, four cut strands with three loose layers reach 86% of the original strength, or 112% with a stiffer sheet and stronger concrete, and the drop at the second layer is there either way. <a href="https://mospace.umsystem.edu/items/5ff17d84-ad55-4102-9adb-793f9f891c47">Missouri</a> did restore a girder with 33% of its strands gone. On 13 published repaired girders the model gave 0.82 to 1.05 times the tested strength, but for the part the carbon added, known for ten of them, 0.73 to 1.48 times. Not a design. <a href="https://github.com/aska-physical/cfrp-strengthening/tree/81b537838552a651fbd8085bc97223d204c8f326/studies/bridge-members">Study, code and sources</a></p>
+
+  <div class="split even crackrow">
+    <div>
+      <h3>Stop a crack in steel without gluing anything to it</h3>
+      <p>Clamp tensioned carbon alongside a cracked flange and it squeezes the steel. If that keeps the crack shut for most of the time a truck is crossing, it stops growing. <a href="https://plus.empa.ch/smar-conferences-data/SMAR_2017_Proceedings/papers/66.pdf">Empa did this</a> on a cracked plate. The growing crack stopped at stress ranges of 75 and 91&nbsp;MPa and started again at 105.</p>
+      <p>The useful part is the ceiling. A longer crack needs more squeeze, but never more than the highest stress in the steel, 115&nbsp;MPa in this example. The bad news is that reaching it takes 1727&nbsp;kN, at least 13 plates of 100&nbsp;×&nbsp;1.4&nbsp;mm where four fit side by side.</p>
+      <p class="small">Made-up flange 400&nbsp;mm wide, 70&nbsp;MPa from dead load and 45 from trucks, growth limit 100&nbsp;N/mm<sup>1.5</sup>. Assumes the crack shuts fully, the squeeze is even, the flange does not yield and the carbon keeps its tension. A 30&nbsp;°C drop alone takes about 6% of it. Fracture and slipping clamps are separate checks, not made here. The growth limit is a cautious one: it would have called both stopped cracks at Empa growing. It does not fit glued patches, which hold the crack in another way.</p>
+    </div>
+    <form id="crack-form" class="panel">
+      <svg id="crack-plot" role="img" aria-label="Squeeze needed to stop a crack against its length, levelling off under a ceiling"></svg>
+      <div class="range"><span><label for="half">Crack, half length</label> <output id="half-out" for="half" aria-live="off"></output></span><input id="half" type="range" min="5" max="100" value="40"></div>
+      <div class="range"><span><label for="squeeze">Squeeze from the carbon</label> <output id="squeeze-out" for="squeeze" aria-live="off"></output></span><input id="squeeze" type="range" min="0" max="120" value="80"></div>
+      <p class="verdict" id="crack-verdict" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div class="cols duo">
+    <article><h3>Glued to steel, the bond turns brittle in the cold</h3>
+      <div class="bars" id="cold"></div>
+      <p class="small">Share of the glue’s measured fracture energy used at the end of one 1.4&nbsp;mm plate at −20&nbsp;°C, bonded at 20&nbsp;°C, with 50&nbsp;MPa of live stress. Twice the thickness doubles every bar. The stiffer plate, which engineers pick for steel, is the one at risk. Shear only, at a clean end, with no fatigue or water, so it is not a safety factor. Energy from <a href="https://ira.lib.polyu.edu.hk/bitstream/10397/96300/1/Guo_Intermediate_Crack-induced_Debonding.pdf">Guo and others</a>, one glue and very few beams.</p></article>
+    <article><h3>Check the bond, because it does decay</h3>
+      <p>On a Colorado arch, the voids inspectors found went from 3 to 28 in eight years, as <a href="https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/89826/files/2023/02/Durability-Assessment-of-Externally-Bonded-Fiber-Reinforced-Polymer-FRP-Composite-Rep-irs-in-Bridges.pdf">a Delaware report</a> retells it. On one girder tested for that report, three pull tests let go of the concrete at anything from 1.0 to 4.4&nbsp;MPa.</p>
+      <p>That carbon was a later repair. Nobody found a record of when it went on, let alone a reading from that day, so nobody can say how much was lost. That is the case for the next section, where the carbon tests its own glue.</p></article>
+  </div>
+  <h3 class="gap">What has worked on the other members</h3>
+  <table class="stack plain"><thead><tr><th>Member</th><th>What was done</th><th>Best evidence we found</th></tr></thead><tbody><tr><td>Girder in shear</td><td>Bars glued into holes drilled through the web</td><td><a href="https://dot.ca.gov/-/media/dot-media/programs/research-innovation-system-information/documents/final-reports/65a0732-final-report-ucd-shear-strengthening-1-a11y.pdf">UC Davis, 2025</a>: up 53% and 30%. Bars in surface grooves gave 25, 4 and 2%</td></tr><tr><td>Damaged girder end, near the support</td><td>Diagonal sheets, three layers under the flange, and strips holding the inside corners</td><td><a href="https://connect.ncdot.gov/projects/research/RNAProjDocs/2006-10FinalReport.pdf">NC State, 2007</a>: with four strands cut it carried 1985&nbsp;kN. An undamaged one carried 1840. One pair, so what the strips did is unknown</td></tr><tr><td>Dapped end</td><td>Two layers with a grooved anchor</td><td><a href="https://www.quakewrap.com/frp%20papers/DappedEndStrengtheningofPrecastPrestressedConcreteDoubleTeeBeamswithFRPComposites.pdf">Huang and Nanni, 1999</a>: a single layer with no anchor peeled, and this one broke the carbon instead. Double tees, not bridges</td></tr><tr><td>Pier columns and caps</td><td>Full wraps</td><td><a href="https://engineering.purdue.edu/~frosch/ftp/Talbott/11%20-%20References/files/UT-03%5B2%5D%5B1%5D.32.pdf">Utah, 2003</a>: a real bent met its goal of twice the ductility. The footing was strengthened too</td></tr><tr><td>Cracked steel web gap</td><td>Bolted blocks of carbon and epoxy</td><td><a href="https://kuscholarworks.ku.edu/entities/publication/ec5a048a-2afd-495f-83b5-80a42e2f4f86">Kansas, 2015</a>: no measurable growth in trials of 1.2 million cycles. One girder</td></tr><tr><td>Corroded steel girder end</td><td>Not carbon. Bolted steel or a concrete encasement</td><td><a href="https://www.engineering.pitt.edu/contentassets/7a63b7df69024d609b293c52095902e0/final-report-fhwa-pa-2022-006-pitt-wo-002.pdf">Pittsburgh, 2022</a>: glued glass plates let go at 42% of a sound girder’s load</td></tr></tbody></table>
+</section>
+
 <section id="sensing" class="band">
   <div class="head">
     <h2>Use the carbon as an electrode and test the bond under it</h2>
@@ -182,18 +302,18 @@
         <path d="M20 58L52 40L84 60L112 40L140 84M340 58L308 40L276 60L248 40L220 84" fill="none" stroke="#101113" stroke-width="4"/><path d="M0 104H150M210 104H360" stroke="#3f74ff" stroke-width="5"/>
         <path d="M140 84L160 112M220 84L200 112" stroke="#ff6a48" stroke-width="6"/><path d="M16 34V10M44 34V10M72 34V10M100 34V10M128 34V10" stroke="#f1f3f5" stroke-width="2"/><path d="M11 24l5 10 5-10zM39 24l5 10 5-10zM67 24l5 10 5-10zM95 24l5 10 5-10zM123 24l5 10 5-10z" fill="#f1f3f5"/>
         <text x="232" y="28" fill="#a9b0b9" font-size="14">no load this side</text><text x="16" y="128" fill="#a9b0b9" font-size="14">tie</text><text x="216" y="140" fill="#ff6a48" font-size="14">collar overstressed</text></svg>
-      <h3>Floors</h3><p>A thin concrete vault, tied with memory steel and carbon, uses <strong>76% less concrete</strong> than a 310&nbsp;mm post-tensioned slab. Its column collar passes at 80% under even load and <strong class="bad">fails at 107%</strong> under patchy load. With load on half a span, the thrust line also runs up to 55.9&nbsp;mm off center, well outside the middle third of the rib, so the concrete cracks. Fixing both will give back some of the saving.</p><p>Carbon also braces the duct openings in the ribs, but a 200&nbsp;mm duct does not fit yet where we checked. It needs 296&nbsp;mm and has 60.</p><p><a href="https://github.com/aska-physical/funi-floors">funi-floors</a></p></article>
+      <h3>Floors</h3><p>A thin concrete vault, tied with memory steel and carbon, uses <strong>76% less concrete</strong> than a 310&nbsp;mm post-tensioned slab. Its column collar passes at 84% under even load and <strong class="bad">fails at 112%</strong> under patchy load. With load on half a span, the thrust line also runs up to 55.9&nbsp;mm off center, well outside the middle third of the rib, so the concrete cracks. Fixing both will give back some of the saving.</p><p>Carbon also braces the duct openings in the ribs, but a 200&nbsp;mm duct does not fit yet where we checked. It needs 296&nbsp;mm and has 60.</p><p><a href="https://github.com/aska-physical/funi-floors">funi-floors</a></p></article>
     <article><svg viewBox="0 0 360 200" id="p-wall" role="img" aria-label="Wall panel section with two concrete skins tied by diagonal carbon grid">
         <path d="M0 24H360V62H0Z" fill="#8b939e"/><path d="M0 146H360V176H0Z" fill="#8b939e"/><path d="M0 62H360V146H0Z" fill="#2a2e35"/>
         <path d="M-20 162L98 43L216 162L334 43L380 90M-20 43L98 162L216 43L334 162L380 116" fill="none" stroke="#101113" stroke-width="7"/><path d="M-20 162L98 43L216 162L334 43L380 90M-20 43L98 162L216 43L334 162L380 116" fill="none" stroke="#a9b0b9" stroke-width="1.5"/>
         <text x="12" y="48" fill="#101113" font-size="14">concrete</text><text x="12" y="166" fill="#101113" font-size="14">concrete</text><path d="M117 93h80v22h-80zM234 118h84v22h-84z" fill="#2a2e35"/><text x="157" y="109" text-anchor="middle" fill="#f1f3f5" font-size="14">insulation</text><text x="276" y="134" text-anchor="middle" fill="#f1f3f5" font-size="14">carbon grid</text></svg>
-      <h3>Data hall walls</h3><p>Two concrete skins with insulation between them need ties, and steel ties leak heat. In the same wall, a 45° carbon grid cuts the heat loss to about <strong>a fifth</strong> of what steel pins give if the wall is thick, and a bit over a third if it is thin. The repository says 17.5 times, but that compares walls with different insulation.</p><p>Carbon-grid panels are not new. <a href="https://compositesworld.com/articles/higher-performance-in-precast-concrete-with-cfrp">AltusGroup</a> has sold them since about 2004.</p><p><a href="https://github.com/aska-physical/funi-frame">funi-frame</a></p></article>
+      <h3>Data hall walls</h3><p>Two concrete skins with insulation between them need ties, and steel ties leak heat. In the same thick wall, a 45° carbon grid lets through about <strong>a quarter to a half</strong> of the heat that steel pins do. That is our conduction model for ties 4 to 10&nbsp;mm thick. The two usual hand methods give a fifth, and no difference at all, so it needs a hot box test.</p><p>Carbon-grid panels are not new. <a href="https://compositesworld.com/articles/higher-performance-in-precast-concrete-with-cfrp">AltusGroup</a> has sold them since about 2004.</p><p><a href="https://github.com/aska-physical/funi-frame">funi-frame</a></p></article>
     <article><svg viewBox="0 0 360 200" id="p-reed" role="img" aria-label="Duct narrowing to a throat where a thin carbon reed flutters">
         <path d="M0 0H360V26C270 26 262 62 200 62S110 26 0 26ZM0 200H360V174C270 174 262 138 200 138S110 174 0 174Z" fill="#8b939e"/>
         <path d="M10 70C90 70 120 84 196 84M10 100H150M10 130C90 130 120 116 196 116" fill="none" stroke="#3f74ff" stroke-width="2.5"/>
         <path d="M172 100C210 100 236 98 274 74M172 100C210 100 236 102 274 126" fill="none" stroke="#6d7681" stroke-width="2"/><path d="M172 100C206 100 238 98 276 88" fill="none" stroke="#f1f3f5" stroke-width="6"/><path d="M164 92h14v16h-14z" fill="#f1f3f5"/><path d="M270 78h14v18h-14z" fill="#ff6a48"/><path d="M300 74h26v52h-26z" fill="none" stroke="#a9b0b9" stroke-width="4"/>
         <text x="12" y="60" fill="#a9b0b9" font-size="14">air</text><text x="252" y="192" fill="#101113" font-size="14">magnet and coil</text></svg>
-      <h3>Duct generators</h3><p>Six thin reeds, piezo film on a carbon core, flutter in the throat of an air duct and run a sensor: <strong>0.92&nbsp;mW</strong> in total at 4&nbsp;m/s for 2.2&nbsp;Pa of pressure, about 97% of it from magnets and coils. We assumed the tips swing as far as a 4&nbsp;mm stop. Piezo film alone makes 0.05&nbsp;mW and <strong class="bad">falls short</strong>. Our model also says the film supplies 85% of the reed’s bending stiffness, so the carbon has yet to earn its place.</p><p><a href="https://github.com/aska-physical/venturi-collars">venturi-collars</a></p></article>
+      <h3>Duct generators</h3><p>Six thin reeds, piezo film on a carbon core, flutter in the throat of an air duct and run a sensor: <strong>0.92&nbsp;mW</strong> in total at 4&nbsp;m/s for 2.2&nbsp;Pa of pressure, about 97% of it from magnets and coils. We assumed the tips swing as far as a 4&nbsp;mm stop. If flutter starts later than we assumed, the total drops to 0.24&nbsp;mW. Piezo film alone makes 0.05&nbsp;mW and <strong class="bad">falls short</strong>. Our model also says the film supplies 85% of the reed’s bending stiffness, so the carbon has yet to earn its place.</p><p><a href="https://github.com/aska-physical/venturi-collars">venturi-collars</a></p></article>
   </div>
 </section>
 
