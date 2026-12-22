@@ -1,0 +1,28 @@
+{
+  "must_fail_controls_rejected": {
+    "all_twelve_cables_go_slack": true,
+    "long_cable_never_lengthens": true,
+    "peak_is_at_the_open_state": true,
+    "slack_cable_has_long_form": true,
+    "two_percent_fiber_strain_is_enough": true
+  },
+  "result": {
+    "cables_never_longer_than_open": 10,
+    "cables_per_cell": 12,
+    "cables_that_lengthen": 2,
+    "example_cell_mm": 125,
+    "example_extra_length_mm": 16.46,
+    "fiber_failure_strain_percent_T1100G_datasheet": 2.0,
+    "long_cable_length_over_open": "(1+a+u)/(1+sqrt2)",
+    "long_cable_packed_over_open": 0.828427,
+    "motion": "cab to fcc, one cell, a^2 + 2u^2 = 2",
+    "peak": 1.131652,
+    "peak_bracket": [
+      "88284343/78013651",
+      "1077567320/952206903"
+    ],
+    "peak_exact": "(1+sqrt3)/(1+sqrt2)",
+    "stretch_needed_percent": 13.165
+  },
+  "schema": "cf-world.direct-path.v1"
+}
