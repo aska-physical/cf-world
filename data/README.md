@@ -2,7 +2,7 @@
 
 **Nothing in this ledger has been physically tested.** We searched the documents in all ten repositories and found no coupon, joint, beam, reed or probe measurement. Every number is a calculation, an assumption or a proof about a model.
 
-`claims.json` lists 115 claims about carbon fiber reinforced polymer (CFRP) from ten repositories. Each one has its value, source file, commit, status and the caveat a CFRP engineer would ask for. The page should take its numbers from here.
+`claims.json` lists 132 claims about carbon fiber reinforced polymer (CFRP) from ten repositories. Each one has its value, source file, commit, status and the caveat a CFRP engineer would ask for. The page should take its numbers from here.
 
 ## Do not show these as current
 
@@ -14,17 +14,18 @@ The `main` branches still carry these numbers. They are wrong or misleading.
 | Mast stiffness 586 kN·m², 14.06 kg, 6.52 Hz, 57.75 kN buckling | 365 kN·m², 10.00 kg, 5.47 Hz, 35.97 kN | Infinite-lattice stiffness was used for a mast one cell wide |
 | 14.02x a titanium lattice per kilogram | about 12.1x | Both sides should be finite sections |
 | Twelve carbon dowels hold the end anchor | They fail in shear, 4.7x over | Bar shear at the crack was left out |
-| Unstrengthened beam 74.9 kN·m, and "+77.34% gain" | 274.8 kN·m, and no gain figure | See below |
+| Unstrengthened beam 74.9 kN·m, and "+77.34% gain" | 274.8 kN·m, and +12.0% over the best glued layout | See below. Truss pull request 14 |
 | Roof deflection 11.7 mm | 128 mm under live load, fails | A beam factor was used on a tied arch |
 | Wall ride-through 28.3 min | 2.08 min | Heat transfer from air to wall was ignored |
-| Wall loses 17.5x less heat | about 5.7x for the same wall | The two walls had different insulation |
+| Wall loses 17.5x less heat | 1.9 to 4.3x for the same thick wall, 4.88x at the very most | The two walls had different insulation. Frame pull request 8 |
+| Floor collar 80% used under even load, 107% under patchy load | 84% and 112% | More clamping was credited than ACI 318 allows. Floors pull request 16 |
 | Self-sensing shifts of 0.409%, 22.4% and 111.6% | Label them as assumptions | Healthy, wet and debonded states were typed in |
 
 ## New here
 
 These points came from making and auditing this ledger. The repositories do not state them. [`check_ledger.py`](check_ledger.py) replays the arithmetic.
 
-1. **The truss baseline is wrong and no pull request fixes it.** With no carbon at all, the solver still stops when the carbon strain reaches 0.001. The steel never yields and the answer is 74.9 kN·m. A hand calculation gives 274.8 kN·m. All 12 of the repository's own rejection tests still pass, because none covers this case.
+1. **The truss baseline was wrong. [Pull request 14](https://github.com/aska-physical/cfrp-truss/pull/14) fixes it.** With no carbon at all, the solver on `main` still stops when the carbon strain reaches 0.001. The steel never yields and the answer is 74.9 kN·m. A hand calculation gives 274.8 kN·m. All 12 of the repository's own rejection tests still pass, because none covers this case.
 2. **The bonded plate it is compared with is laid out badly.** Two plies 100 mm wide give 277 kN·m. The same 240 mm² as one ply 200 mm wide gives about 345 kN·m in the same solver.
 3. **The heat-loss figure of 17.5x mixes two effects.** Carbon connectors alone give about 5.7x in the thick wall and 3.0x in the thin one. Even that is generous: the carbon is given 0.80 W/mK, but these ties conduct along their fibers. At 5.8 W/mK the ratios are about 4.9x and 2.7x.
 4. **The mast's 12.1x over titanium is all fiber.** K13D2U carbon already has 12.2x the stiffness per kilogram of titanium. The lattice layout adds nothing to it.

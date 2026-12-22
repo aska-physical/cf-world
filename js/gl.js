@@ -1,4 +1,4 @@
-/* Small WebGL2 renderer: instanced tubes and balls with a woven-carbon surface, and a laminate disc.
+/* Small WebGL2 renderer: instanced tubes and balls with a woven-carbon surface, a laminate disc, and cut concrete with carbon on it.
    No library. Each canvas gets its own context and draws only while it is on screen. */
 (function () {
   'use strict';
@@ -92,6 +92,41 @@
     vec3 S=cross(n,T); vec3 m=normalize(n+S*(s-1.1)*.16);
     vec3 col=carbon(m,T,V,.42)*(.25+.75*s); float F=.04+.96*pow(1.-max(dot(n,V),0.),5.); col+=studio(reflect(-V,n))*F*1.1;
     float r=length(q); col=mix(col,vec3(.10,.32,1.)*.9,edge*smoothstep(.985,.992,r));
+    o=vec4(tone(col),1.);
+  }`;
+
+  /* Cut blocks and sheets: each part is the area between two lines, pushed through a depth. */
+  const LOFT_V = `#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 g; layout(location=1) in vec3 n; layout(location=2) in vec4 a; layout(location=3) in vec3 t;
+  uniform mat4 VP; out vec3 P,N,X; out vec2 uv; flat out float kind; out float glow;
+  void main(){P=g;N=n;X=t;uv=a.xy;kind=a.z;glow=a.w;gl_Position=VP*vec4(g,1.);}`;
+  const LOFT_F = `#version 300 es
+  precision highp float;
+  in vec3 P,N,X; in vec2 uv; flat in float kind; in float glow; uniform vec3 eye; uniform float grain; out vec4 o;
+  ${LIGHT}
+  float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+  float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  float line(float x){float i=floor(x),f=fract(x);return mix(fract(sin(i*127.1)*43758.5453),fract(sin((i+1.)*127.1)*43758.5453),f*f*(3.-2.*f));}
+  void main(){
+    vec3 V=normalize(eye-P),n=normalize(N),L=normalize(vec3(-.45,.55,.75)),L2=normalize(vec3(.55,-.65,.5)); if(dot(n,V)<0.)n=-n;
+    float d=max(dot(n,L),0.),e=max(dot(n,L2),0.); vec3 col;
+    if(kind<.5){ /* concrete: stones on the cut face, fine grain elsewhere */
+      vec3 q=P*grain; float m=n3(q*31.),k=n3(q*6.); vec3 b=vec3(.118,.122,.130)*(.72+.42*m+.30*k);
+      if(abs(n.z)>.9){ /* cut stones: one irregular pebble per cell */
+        for(int L0=0;L0<2;L0++){ float f=L0==0?7.5:15.; vec2 g=q.xy*f+float(L0)*3.7,c=floor(g); float best=9.,id=0.;
+          for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){ vec2 a=c+vec2(i,j); float r=h3(vec3(a,1.7)),w=h3(vec3(a,4.1)); vec2 e2=g-a-.5-.55*(vec2(r,w)-.5); float t=6.28*w; e2=mat2(cos(t),sin(t),-sin(t),cos(t))*e2; e2.x*=.72; float z=(length(e2)+.10*(n3(vec3(g*2.6,r*9.))-.5))/(.20+.28*r); if(z<best){best=z;id=r;} }
+          float edge=fwidth(best)+.03; vec3 st=mix(vec3(.060,.066,.078),vec3(.215,.208,.198),fract(id*7.3))*(.82+.36*n3(q*44.)); b=mix(b,st,(1.-smoothstep(1.-edge,1.,best))*step(.18,fract(id*13.1))); }
+      } else b*=.86+.5*smoothstep(.70,.40,n3(q*vec3(9.,9.,9.)+20.))*.3;
+      col=b*(.16+1.05*d+.5*e)+vec3(.05,.12,.42)*e*.05;
+    } else if(kind<1.5){ /* carbon, fibers along the strip */
+      float x=uv.y*grain; float w=line(x*180.)*(1.-smoothstep(.4,1.4,fwidth(x)*180.))+line(x*42.)*.8+line(x*9.)*.5;
+      vec3 T=normalize(X-n*dot(X,n)),S=cross(n,T); vec3 mm=normalize(n+S*(w-1.1)*.18);
+      col=carbon(mm,T,V,.55)*(.3+.8*w); float F=.04+.96*pow(1.-max(dot(n,V),0.),5.); col+=studio(reflect(-V,n))*F*.8+vec3(.012,.013,.016);
+    } else if(kind<2.5){ col=vec3(.030,.115,.80)*(.30+.62*d+.35*e)+vec3(.5,.65,.9)*pow(max(dot(n,normalize(L+V)),0.),60.)*.10; }
+    else if(kind<3.5){ col=vec3(.30,.32,.35)*(.2+.8*d+.3*e)+studio(reflect(-V,n))*.5; }
+    else { col=vec3(1.,.13,.05)*(.4+.8*d+.3*e); }
+    col=mix(col,vec3(1.,.13,.05)*(.55+.6*d+.3*e),clamp(glow,0.,1.)*.82); col+=vec3(.05,.20,.95)*clamp(-glow,0.,1.)*.8;
     o=vec4(tone(col),1.);
   }`;
 
@@ -216,5 +251,45 @@
       g.uniform2fv(P.u.top, d(top)); g.uniform2fv(P.u.bot, d(bot)); g.uniform1f(P.u.edge, 1); g.bindVertexArray(this.mesh.vao); g.drawElements(g.TRIANGLES, this.mesh.n, g.UNSIGNED_SHORT, 0); g.bindVertexArray(null);
     }
   }
-  window.GLX = { Stage, Mast, Disc };
+  /* ---------- cut concrete, carbon sheets and fittings ---------- */
+  const KIND = { concrete: 0, carbon: 1, blue: 2, steel: 3, red: 4 };
+  class Loft {
+    constructor(stage) {
+      const g = stage.gl; this.st = stage; this.vao = g.createVertexArray(); this.buf = g.createBuffer(); this.n = 0; this.v = [];
+      g.bindVertexArray(this.vao); g.bindBuffer(g.ARRAY_BUFFER, this.buf);
+      [[3, 0], [3, 12], [4, 24], [3, 40]].forEach(([n, o], i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, n, g.FLOAT, false, 52, o); }); g.bindVertexArray(null);
+    }
+    clear() { this.v = []; return this; }
+    /* A and B are lines of equal length in the x-y plane; the part fills the space between them from z0 to z1 */
+    add(A, B, z0, z1, kind, glow) {
+      const v = this.v, k = KIND[kind], gl = typeof glow === 'function' ? glow : () => glow || 0, n = A.length;
+      const push = (p, z, nx, ny, nz, u, w, i, tx, ty) => v.push(p[0], p[1], z, nx, ny, nz, u, w, k, gl(i), tx, ty, 0);
+      const wall = (P, flip) => {
+        const s = [0], T = []; for (let i = 1; i < P.length; i++) { const dx = P[i][0] - P[i - 1][0], dy = P[i][1] - P[i - 1][1], l = Math.hypot(dx, dy) || 1e-9; s.push(s[i - 1] + l); T.push([dx / l, dy / l]); }
+        /* smooth over gentle bends, keep a crease at sharp ones */
+        const at = (i, j) => { const a = T[j], b = T[i === j ? j - 1 : j + 1]; if (!b || a[0] * b[0] + a[1] * b[1] < .86) return a; const x = a[0] + b[0], y = a[1] + b[1], l = Math.hypot(x, y); return [x / l, y / l]; };
+        for (let j = 0; j < T.length; j++) { if (s[j + 1] - s[j] < 1e-7) continue; const a = at(j, j), b = at(j + 1, j), f = flip ? -1 : 1;
+          const q = (i, t, z) => push(P[i], z, t[1] * f, -t[0] * f, 0, s[i], z, i, t[0], t[1]);
+          q(j, a, z0); q(j + 1, b, z0); q(j + 1, b, z1); q(j, a, z0); q(j + 1, b, z1); q(j, a, z1); }
+      };
+      wall(A, false); wall(B, true);
+      for (const i of [0, n - 1]) { const a = A[i], b = B[i], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); if (l < 1e-6) continue; const q = (p, z) => push(p, z, dy / l, -dx / l, 0, 0, z, i, dx / l, dy / l); q(a, z0); q(b, z0); q(b, z1); q(a, z0); q(b, z1); q(a, z1); }
+      for (const [z, m] of [[z1, 1], [z0, -1]]) for (let i = 0; i < n - 1; i++) { const t = [A[i + 1][0] - A[i][0], A[i + 1][1] - A[i][1]], l = Math.hypot(...t) || 1, q = (p, j, w) => push(p, z, 0, 0, m, i, w, j, t[0] / l, t[1] / l); q(A[i], i, 0); q(A[i + 1], i + 1, 0); q(B[i + 1], i + 1, .02); q(A[i], i, 0); q(B[i + 1], i + 1, .02); q(B[i], i, .02); }
+      return this;
+    }
+    /* a sheet of thickness t on the left-hand side of a line */
+    sheet(P, t, z0, z1, kind, glow) { return this.add(P, offset(P, t), z0, z1, kind, glow); }
+    disc(x, y, r, z0, z1, kind) { const A = [], B = [], n = 12; for (let i = 0; i <= n; i++) { const a = Math.PI * i / n; A.push([x - r * Math.cos(a), y + r * Math.sin(a)]); B.push([x - r * Math.cos(a), y - r * Math.sin(a)]); } return this.add(B, A, z0, z1, kind); }
+    draw(grain) {
+      const g = this.st.gl, P = this.st.prog('loft', LOFT_V, LOFT_F); g.bindVertexArray(this.vao);
+      if (this.v.length) { g.bindBuffer(g.ARRAY_BUFFER, this.buf); g.bufferData(g.ARRAY_BUFFER, new Float32Array(this.v), g.DYNAMIC_DRAW); this.n = this.v.length / 13; this.v = []; }
+      g.useProgram(P.p); g.uniformMatrix4fv(P.u.VP, false, this.st.VP); g.uniform3fv(P.u.eye, this.st.eye); g.uniform1f(P.u.grain, grain || 1); g.drawArrays(g.TRIANGLES, 0, this.n); g.bindVertexArray(null);
+    }
+  }
+  /* parallel line at distance t to the left of the direction of travel */
+  function offset(P, t) {
+    return P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], u = CF.unit([p[0] - a[0], p[1] - a[1], 0]), w = CF.unit([b[0] - p[0], b[1] - p[1], 0]);
+      const U = i ? u : w, W = i < P.length - 1 ? w : u, x = U[0] + W[0], y = U[1] + W[1], l = Math.hypot(x, y) || 1, c = Math.max(.5, l / 2); return [p[0] - y / l * t / c, p[1] + x / l * t / c]; });
+  }
+  window.GLX = { Stage, Mast, Disc, Loft, offset };
 })();

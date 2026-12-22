@@ -62,3 +62,30 @@ test('impedance: the arc ends at the two resistances', () => {
   const p = { Rinf: 12, R0: 420, tau: 1.5e-6, alpha: .75 };
   near(CF.cole(1e-6, p)[0], 420, 1e-3); near(CF.cole(1e16, p)[0], 12, 1e-3);
 });
+
+test('curve: loose length and radius match the curved-soffits study', () => {
+  for (const [N, R, G, a] of [[500, 25000, .1, 1000], [1000, 25000, .1, 707.107], [1362.32, 6260, .1, 151.698], [400, 3000, .1, 134.164], [2000, 3000, .15, 73.485]]) near(CF.runningPocket(R, N, G), a, 1e-2);
+  for (const [h, R] of [[5, 25002.5], [10, 12505], [20, 6260], [50, 2525]]) near(CF.hollowRadius(h), R, 1e-9);
+  const o = json('data/strengthening.json').curves.options_50kN_R_10m; for (const [k, w] of [['plate 50 x 1.4 mm', 50], ['strip 100 x 0.7 mm', 100], ['strip 200 x 0.35 mm', 200]]) near(CF.runningPocket(1e4, 5e4 / w, .1), o[k], 1e-2);
+});
+
+test('corner: nose, chamfer and pull match the square-corners study', () => {
+  const c = json('data/strengthening.json').corners;
+  for (const r of c.nose.table) { near(CF.standOff(r.radius_mm), r.standoff_min_mm, 1e-4); near(CF.standOff(r.radius_mm, 5), r.standoff_tip5_mm, 1e-4); near(CF.cutBack(r.radius_mm), r.grind_bite_mm, 1e-4); near(2 * 158.984 / r.radius_mm, r.pressure_2ply_mpa, 1e-3); }
+  for (const r of c.nose.chamfer_to_arc) { near(CF.chamferLeg(r.radius_mm), r.leg_mm, 1e-3); near(CF.edgeGrind(r.radius_mm), r.edge_grind_mm, 1e-4); }
+  for (const deg of [45, 90]) for (const n of [1, 2]) near(CF.turnPush(158.984 * n, deg), c.inside.tie_kn_per_m[deg][n], .01);
+  near(CF.turnPush(1, 45), c.forces.chamfer_edge_over_T, 1e-5);
+  const page = fs.readFileSync(path.join(root, 'js/page.js'), 'utf8'), y = page.match(/\['1 ply', '#\w+', \[([^\]]+)\]\], \['2 plies', '#\w+', \[([^\]]+)\]/);
+  c.radius_tests.yang.forEach((q, i) => { near(+y[1].split(',')[i], q.ratio_1 * 100, .06); near(+y[2].split(',')[i], q.ratio_2 * 100, .06); });
+});
+
+test('bridge: girder table and crack squeeze match the bridge-members study', () => {
+  const d = json('data/strengthening.json'), G = CF.GIRDER, f = d.bridges.flange_example;
+  assert.deepEqual(G.loose, d.girder.design_loose); assert.deepEqual(G.held, d.girder.design_held);
+  for (let c = 0; c < 6; c++) { assert.ok(G.loose[c][2] < G.loose[c][1]); assert.ok(G.held[c][2] > G.held[c][1]); } assert.ok(G.held[4][3] > G.need && G.held[4][2] < G.need && G.loose[4].every(v => v < G.need));
+  near(G.need, d.girder.demand_kNm.strength_I, .01); near(G.one, d.girder.demand_kNm['bare_check_1.1D_0.75L'], .01); near(G.several, d.girder.demand_kNm['bare_check_1.1D_1.0L'], .01);
+  for (const r of f.rows) near(CF.needSqueeze(115, 70, r.half_crack_mm, 400, 100), r.K_th_100.prestress_MPa, 1e-4);
+  const at = { 0: 0, 35: 1, 70: 2, 90: 3 }; for (const p in at) near(CF.crackK(115, 70, +p, 20, 400), f.K_for_20mm_crack_at_prestress_0_35_70_90[at[p]], 1e-3);
+  for (let a = 2; a < 190; a++) assert.ok(CF.needSqueeze(115, 70, a, 400, 100) < 115);
+  for (const r of d.bridges.empa_plate.runs) near(CF.crackK(r.smax_MPa, r.smax_MPa - r.range_MPa, d.bridges.empa_plate.prestress_on_steel_MPa, 8.6, 150), r.delta_K, 2);
+});

@@ -107,23 +107,27 @@
    "source": "floor.concrete"
   },
   {
-   "text": "passes at 80%",
-   "source": "floor.collar_concentric",
+   "text": "passes at 84%",
+   "source": "floor.collar_even_aci",
    "times": 100
   },
   {
-   "text": "fails at 107%",
-   "source": "floor.collar_pattern",
+   "text": "fails at 112%",
+   "source": "floor.collar_pattern_aci",
    "times": 100
   },
   {
-   "text": "107% of capacity",
-   "source": "floor.collar_pattern",
+   "text": "112% of capacity",
+   "source": "floor.collar_pattern_aci",
    "times": 100
   },
   {
    "text": "0.92 mW in total",
    "source": "vent.hybrid"
+  },
+  {
+   "text": "drops to 0.24 mW",
+   "source": "vent.hybrid_late_onset"
   },
   {
    "text": "2.2 Pa",
@@ -254,7 +258,7 @@
    "note": "funi-floors README, compared slab"
   },
   {
-   "text": "a 4 mm stop. Piezo",
+   "text": "a 4 mm stop. If flutter",
    "source": 4,
    "note": "declared input in venturi-collars"
   },
@@ -262,10 +266,6 @@
    "text": "total at 4 m/s",
    "source": 4,
    "note": "declared input in venturi-collars"
-  },
-  {
-   "text": "says 17.5 times",
-   "source": "frame.wall_u"
   },
   {
    "text": "span/187",
@@ -415,6 +415,244 @@
    "text": "film supplies 85% of",
    "source": 85.1,
    "note": "claim vent.hybrid; data/check_ledger.py"
+  },
+  {
+   "text": "30% less strain",
+   "source": "data/strengthening.json:published/curved_plate_strain_loss_percent"
+  },
+  {
+   "text": "average pull was 0.22 MPa",
+   "source": "data/strengthening.json:curves/usual_check/radial_pull_mpa"
+  },
+  {
+   "text": "could take 3.5",
+   "source": "data/strengthening.json:curves/usual_check/concrete_tensile_strength_mpa"
+  },
+  {
+   "text": "hollow was only 20 mm deep",
+   "source": "data/strengthening.json:curves/hollow_left_at_failure/Al-Ghrery plate 5 mm~1m/hollow_depth_mm"
+  },
+  {
+   "text": "sagged 22 to 24 mm",
+   "source": "data/strengthening.json:curves/hollow_left_at_failure/Al-Ghrery plate 5 mm~1m/midspan_sag_mm/0"
+  },
+  {
+   "text": "about 90% of the curve or more",
+   "source": 89.78,
+   "note": "1 less fraction_left in data/strengthening.json, 0.102 and 0.050"
+  },
+  {
+   "text": "only about 8% of the same curve",
+   "source": "data/strengthening.json:curves/beam_bending_radius_m/share_of_a_25_m_hollow_1500_deep",
+   "times": 100
+  },
+  {
+   "text": "'283 mm'",
+   "source": "data/strengthening.json:curves/options_50kN_R_10m/plate 50 x 1.4 mm"
+  },
+  {
+   "text": "'400 mm'",
+   "source": "data/strengthening.json:curves/options_50kN_R_10m/strip 100 x 0.7 mm"
+  },
+  {
+   "text": "'566 mm'",
+   "source": "data/strengthening.json:curves/options_50kN_R_10m/strip 200 x 0.35 mm"
+  },
+  {
+   "text": "runs at about 139 mm",
+   "source": "data/strengthening.json:curves/test_plan_R_3m/numerical_critical_pocket_mm"
+  },
+  {
+   "text": "and at 40 kN at 91",
+   "source": "data/strengthening.json:curves/test_plan_R_3m/numerical_critical_pocket_mm_double_tension",
+   "at": 9
+  },
+  {
+   "text": "within about 4% of it",
+   "source": 4,
+   "note": "curved-soffits certificate, numerical_sweep: 0.96 to 1.02 times the formula at 25 m radius and up"
+  },
+  {
+   "text": "a 34 mm radius",
+   "source": "data/strengthening.json:corners/nose/chamfer_to_arc/2/radius_mm"
+  },
+  {
+   "text": "edges, 2.8 mm off each",
+   "source": "data/strengthening.json:corners/nose/chamfer_to_arc/2/edge_grind_mm"
+  },
+  {
+   "text": "carry about 26 MPa",
+   "source": "data/strengthening.json:corners/nose/split_r50_shortest_leg/tip_stress_mpa"
+  },
+  {
+   "text": "about 2.4 GPa",
+   "source": "data/strengthening.json:corners/nose/table/5/modulus_needed_mpa",
+   "times": 0.001
+  },
+  {
+   "text": "1360 against 1363 kN",
+   "source": "data/strengthening.json:published/column_pads_kN"
+  },
+  {
+   "text": "against 1363 kN",
+   "source": "data/strengthening.json:published/column_ground_corners_kN"
+  },
+  {
+   "text": "0.82 to 1.05 times",
+   "source": "data/strengthening.json:bridges/girder_summary/debond_ratio/repaired/min"
+  },
+  {
+   "text": "to 1.05 times",
+   "source": "data/strengthening.json:bridges/girder_summary/debond_ratio/repaired/max"
+  },
+  {
+   "text": "0.73 to 1.48 times",
+   "source": "data/strengthening.json:bridges/carbon_gain/debond_gain_ratio/min"
+  },
+  {
+   "text": "to 1.48 times",
+   "source": "data/strengthening.json:bridges/carbon_gain/debond_gain_ratio/max"
+  },
+  {
+   "text": "ranges of 75 and 91 MPa",
+   "source": "data/strengthening.json:bridges/empa_plate/runs/0/range_MPa"
+  },
+  {
+   "text": "and 91 MPa",
+   "source": "data/strengthening.json:bridges/empa_plate/runs/1/range_MPa"
+  },
+  {
+   "text": "started again at 105",
+   "source": "data/strengthening.json:bridges/empa_plate/runs/2/range_MPa"
+  },
+  {
+   "text": "takes 1727 kN",
+   "source": "data/strengthening.json:bridges/flange_example/bound_any_length/force_kN"
+  },
+  {
+   "text": "at least 13 plates",
+   "source": "data/strengthening.json:bridges/flange_example/bound_any_length/plates_100_by_1.4_mm"
+  },
+  {
+   "text": "stress in the steel, 115 MPa",
+   "source": "data/strengthening.json:bridges/flange_example/smax_MPa"
+  },
+  {
+   "text": "'8%'",
+   "source": "data/strengthening.json:bridges/steel_bond/energy/0/165_GPa/share_tension_only_member",
+   "times": 100
+  },
+  {
+   "text": "'18%'",
+   "source": "data/strengthening.json:bridges/steel_bond/energy/0/165_GPa/share_if_load_reverses",
+   "times": 100
+  },
+  {
+   "text": "'22%'",
+   "source": "data/strengthening.json:bridges/steel_bond/energy/0/440_GPa/share_tension_only_member",
+   "times": 100
+  },
+  {
+   "text": "'49%'",
+   "source": "data/strengthening.json:bridges/steel_bond/energy/0/440_GPa/share_if_load_reverses",
+   "times": 100
+  },
+  {
+   "text": "up 53%",
+   "source": "data/strengthening.json:published/shear_gain_percent/embedded"
+  },
+  {
+   "text": "and 30%. Bars",
+   "source": "data/strengthening.json:published/shear_gain_percent/embedded_2"
+  },
+  {
+   "text": "gave 25, 4 and 2%",
+   "source": "data/strengthening.json:published/shear_gain_percent/near_surface"
+  },
+  {
+   "text": "4 and 2%",
+   "source": "data/strengthening.json:published/shear_gain_percent/near_surface_a"
+  },
+  {
+   "text": "and 2%",
+   "source": "data/strengthening.json:published/shear_gain_percent/near_surface_b"
+  },
+  {
+   "text": "carried 1985 kN",
+   "source": 1984,
+   "note": "446 kip, NC State 2007",
+   "loose": 3
+  },
+  {
+   "text": "undamaged one carried 1840",
+   "source": 1841.6,
+   "note": "414 kip, NC State 2007",
+   "loose": 4
+  },
+  {
+   "text": "let go at 42%",
+   "source": 42,
+   "note": "Pittsburgh 2022, quoted"
+  },
+  {
+   "text": "33% of its strands",
+   "source": 33,
+   "note": "MoDOT 2025, quoted"
+  },
+  {
+   "text": "against 0.79",
+   "source": "data/strengthening.json:curves/against_their_finite_elements/by_rise/50/plate_finite_element"
+  },
+  {
+   "text": "up to 27% below it",
+   "source": 27,
+   "note": "curved-soffits certificate, numerical_sweep: ratio_min 0.73 over all 32 cases"
+  },
+  {
+   "text": "layers reach 86% of the original",
+   "source": "data/strengthening.json:girder/sensitivity/example_inputs",
+   "times": 100
+  },
+  {
+   "text": "or 112% with a stiffer sheet",
+   "source": "data/strengthening.json:girder/sensitivity/missouri_sheet_and_concrete",
+   "times": 100
+  },
+  {
+   "text": "0.31 of flat strain against",
+   "source": "data/strengthening.json:curves/against_their_finite_elements/by_rise/50/plate_model"
+  },
+  {
+   "text": "anything from 1.0 to 4.4 MPa",
+   "source": "data/strengthening.json:published/foulk_glue_line_mpa/0"
+  },
+  {
+   "text": "to 4.4 MPa",
+   "source": "data/strengthening.json:published/foulk_glue_line_mpa/1"
+  },
+  {
+   "text": "fell by about 29%",
+   "source": 29.48,
+   "note": "Eshwar 2003, Table 5: 57.4 against 81.4 kN"
+  },
+  {
+   "text": "and 17% with a sheet",
+   "source": 17.09,
+   "note": "Eshwar 2003, Table 5: 58.7 against 70.8 kN"
+  },
+  {
+   "text": "added 16 to 18%",
+   "source": 16,
+   "note": "Yardim and others 2023, quoted in square-corners"
+  },
+  {
+   "text": "about 6% of it",
+   "source": 6.06,
+   "note": "bridge-members certificate, flange_example: 60.6 of 1000 MPa for 30 C"
+  },
+  {
+   "text": "averages about 1.2 MPa",
+   "source": "data/strengthening.json:corners/nose/split_r50_leg75/face_shear_mpa"
   }
  ],
  "inputs": [
@@ -452,6 +690,47 @@
   "Add 0.2 mm/kN of extra give",
   "sleeves and 0.2 mm/kN of extra give",
   "dowels ±10%, sleeves ±5%, strip ±2%, 0.05 mm of slack, and 200 microstrain of concrete movement",
-  "on our 6 m beam"
+  "on our 6 m beam",
+  "ties 4 to 10 mm thick",
+  "beams curved 20 mm per meter",
+  "under a 1 m straightedge",
+  "One ply is 0.34 mm of dry fiber at 230 GPa, and the plate is 1.4 mm at 165 GPa",
+  "spikes every 500 mm",
+  "hollow by 5 mm over a meter",
+  "beams curved 5 mm per meter",
+  "A 1.5 m deep bridge girder",
+  "for 50 kN on a 10 m radius",
+  "blocks with a 3 m radius",
+  "we predict that at 20 kN",
+  "and at 40 kN",
+  "in a 20 mm chamfer",
+  "plies of 0.167 mm dry fiber at 238 GPa, worked at 0.4% strain",
+  "From 25 mm up",
+  "two plies a 5 mm tip",
+  "inside corners at 45°",
+  "15.24 m span, 34 MPa concrete",
+  "carbon 1.0 mm thick and 406 mm wide",
+  "plates of 100 × 1.4 mm",
+  "Made-up flange 400 mm wide, 70 MPa from dead load",
+  "at −20 °C, bonded at 20 °C, with 50 MPa of live stress",
+  "forget the 2.8 mm",
+  "lifts at 0.4% strain",
+  "patches of 60, 120 and 240 mm",
+  "'50 mm wide, 1.4 mm thick'",
+  "'100 mm wide, 0.7 mm thick'",
+  "'200 mm wide, 0.35 mm thick'",
+  "'165 GPa plate",
+  "'440 GPa plate",
+  "over a 5 m hollow",
+  "call the 5 mm limit",
+  "at least 13 mm on an outside corner",
+  "for a 50 mm radius",
+  "A 30 °C drop",
+  "end of one 1.4 mm plate",
+  "with 75 mm bonded on each face",
+  "A plate 50 mm wide and 1.4 mm thick, held at 20 kN over a 3 m radius",
+  "a plate 50 mm wide and loose",
+  "faces of small columns at 42°",
+  "at 50 mm per meter"
  ]
 }

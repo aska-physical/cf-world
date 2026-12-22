@@ -22,7 +22,8 @@ def source(ref):
     if isinstance(ref, (int, float)): return ref
     if ":" in ref:
         name, key = ref.split(":"); v = json.loads((ROOT / name).read_text())
-        for k in key.split("/"): v = v[int(k)] if isinstance(v, list) else v[k]
+        for k in key.split("/"):
+            k = k.replace("~1", "/"); v = v[int(k)] if isinstance(v, list) else v[k]
         return float(v)
     return claims[ref]["number"]
 

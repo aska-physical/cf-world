@@ -206,5 +206,24 @@
     return [Rinf + (R0 - Rinf) * x / d, (R0 - Rinf) * y / d];
   }
 
-  return { TURN, links, lattice, longestCable, det, volumeRatio, lengthRatio, packing, mast, pose, BARS, triangle, dowelLoads, flexure, BOX, boxMargin, PLY, abd, modulus, shapes, cole, dot, cross, unit };
+  /* ---------- a strip over a hollow, and carbon round a corner; studies in cfrp-strengthening ---------- */
+  /* Radius in mm of a surface that is h mm hollow under a 1 m straightedge. */
+  const hollowRadius = h => 1e6 / (8 * h) + h / 2;
+  /* A loose length a of strip pulled from arc to chord frees G = N a^2 / 8R^2 per unit area. N and G in N/mm. */
+  const runningPocket = (R, N, G) => R * Math.sqrt(8 * G / N);
+  /* Round a 90 degree corner to radius r: add standOff on each face, with a tip of that thickness, or cut cutBack off the point. */
+  const standOff = (r, tip = 0) => (tip + (Math.SQRT2 - 1) * r) / Math.SQRT2, cutBack = r => (Math.SQRT2 - 1) * r;
+  /* A 45 degree chamfer holds an arc of radius leg / (2 - sqrt 2); this much comes off each of its two edges. */
+  const chamferLeg = r => r * (2 - Math.SQRT2), edgeGrind = r => r * (1 / Math.cos(Math.PI / 8) - 1);
+  /* Net push of a sheet with tension T per width that turns by an angle in degrees. */
+  const turnPush = (T, deg) => 2 * T * Math.sin(deg * Math.PI / 360);
+  /* Through crack of half length a in a plate of width w. Only the part of the cycle still in tension counts. */
+  const crackShape = (a, w) => Math.sqrt(Math.PI * a / Math.cos(Math.PI * a / w));
+  const crackK = (top, low, squeeze, a, w) => crackShape(a, w) * (Math.max(top - squeeze, 0) - Math.max(low - squeeze, 0));
+  const needSqueeze = (top, low, a, w, limit) => crackShape(a, w) * (top - Math.max(low, 0)) <= limit ? 0 : top - limit / crackShape(a, w);
+  /* Bending strength in kN m with ACI 440.2R-17 factors, from data/strengthening.json. Row: strands cut. Column: carbon layers. */
+  const GIRDER = { need: 2107.36, one: 1189.31, several: 1399.80,
+loose: [[2271.3, 2376.1, 1946.5, 1785.9, 1798.8, 1809.5, 1814.5], [2107.6, 2220.7, 1824.7, 1677.5, 1692.6, 1704.9, 1711.8], [1943.2, 2064.7, 1702.6, 1568.7, 1586.0, 1600.3, 1608.9], [1777.9, 1908.3, 1579.9, 1459.5, 1479.1, 1495.5, 1506.0], [1612.0, 1751.3, 1456.9, 1350.0, 1371.8, 1390.3, 1402.9], [1445.4, 1593.8, 1333.4, 1240.1, 1264.0, 1284.7, 1299.4], [1278.4, 1435.9, 1209.5, 1129.8, 1155.9, 1178.7, 1195.6], [1110.6, 1277.4, 1085.1, 1019.1, 1047.3, 1072.2, 1091.2], [943.4, 1078.3, 929.2, 907.9, 938.4, 965.4, 986.4]],
+    held: [[2271.3, 2446.2, 2709.6, 2971.8, 3232.8, 3492.5, 3750.9], [2107.6, 2287.5, 2551.7, 2814.7, 3076.4, 3336.9, 3596.1], [1943.2, 2128.5, 2393.5, 2657.2, 2919.7, 3180.9, 3440.9], [1777.9, 1968.9, 2234.6, 2499.1, 2762.3, 3024.3, 3285.1], [1612.0, 1808.9, 2075.4, 2340.7, 2604.7, 2867.5, 3129.0], [1445.4, 1648.5, 1915.8, 2181.7, 2446.4, 2709.9, 2972.2], [1278.4, 1487.6, 1755.6, 2022.3, 2287.8, 2552.1, 2815.1], [1110.6, 1326.2, 1595.0, 1862.5, 2128.8, 2393.7, 2657.5], [943.4, 1164.4, 1434.0, 1702.1, 1969.1, 2234.9, 2499.4]] };
+  return { hollowRadius, runningPocket, standOff, cutBack, chamferLeg, edgeGrind, turnPush, crackK, needSqueeze, GIRDER, TURN, links, lattice, longestCable, det, volumeRatio, lengthRatio, packing, mast, pose, BARS, triangle, dowelLoads, flexure, BOX, boxMargin, PLY, abd, modulus, shapes, cole, dot, cross, unit };
 });

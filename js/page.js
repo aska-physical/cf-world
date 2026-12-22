@@ -23,6 +23,8 @@
     let x = 0, y = 0, down = false;
     canvas.addEventListener('pointerdown', e => { down = true; view.held = true; x = e.clientX; y = e.clientY; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener('pointermove', e => { if (!down) return; view.yaw -= (e.clientX - x) * .006; view.pitch = clamp(view.pitch + (e.clientY - y) * .005, view.lo, view.hi); x = e.clientX; y = e.clientY; moved(); });
+    canvas.tabIndex = 0;
+    canvas.addEventListener('keydown', e => { const d = { ArrowLeft: [.12, 0], ArrowRight: [-.12, 0], ArrowUp: [0, -.09], ArrowDown: [0, .09] }[e.key]; if (!d) return; e.preventDefault(); view.held = true; view.yaw += d[0]; view.pitch = clamp(view.pitch + d[1], view.lo, view.hi); moved(); });
     for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { down = false; });
   }
   const noGL = canvas => { const p = document.createElement('p'); p.className = 'nogl'; p.textContent = 'This drawing needs WebGL 2, which this browser has turned off. The numbers still work.'; canvas.replaceWith(p); };
@@ -113,7 +115,7 @@
   });
 
   /* ---------- laminate ---------- */
-  const lam = { stack: [0, 0, 90, 90] };
+  const lam = { stack: [0, 0, 90, 90] }; let cornerMode = () => {};
   guard('laminate', () => {
     const canvas = $('c-disc'), view = { yaw: .55, pitch: .52, lo: .08, hi: 1.35 };
     const SETS = [['Cross-ply', [0, 0, 90, 90]], ['Twister', [45, 45, -45, -45]], ['Off-axis', [0, 0, 30, 30]], ['Symmetric', [0, 90, 90, 0]], ['Flat but unsymmetric', [15, -75, -75, 15, -15, 75, 75, -15]], ['Quasi-isotropic', [0, 45, -45, 90, 90, -45, 45, 0]]];
@@ -190,6 +192,150 @@
     cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') mid(); }); new ResizeObserver(draw).observe(cv); document.fonts?.ready.then(draw); mid();
   });
 
+  /* ---------- a strip over a hollow ---------- */
+  const say = (id, t) => { $(id + '-out').textContent = t; $(id).setAttribute('aria-valuetext', t); };
+  guard('curve', () => {
+    const canvas = $('c-curve'), view = { yaw: .16, pitch: -.30, lo: -.75, hi: -.02 }, LONG = 3000, len = v => v < 995 ? Math.round(v / 5) * 5 + '\u00a0mm' : (v / 1e3).toFixed(1) + '\u00a0m';
+    let st, loft; try { st = new GLX.Stage(canvas); loft = new GLX.Loft(st); } catch (e) { noGL(canvas); }
+    let S = {}, open = null, speed = 0;
+    const read = () => {
+      const h = +$('hollow').value, R = CF.hollowRadius(h), eps = $('strain').value / 1e4, N = +document.querySelector('input[name=strip]:checked').value * 1e3 * eps, high = CF.runningPocket(R, N, .10), low = CF.runningPocket(R, N, .06) * (R < 12e3 ? .75 : 1), pinned = $('stitch').checked, s = low / 2;
+      const freed = +$('freed').value, held = pinned ? Math.min(freed, s) : freed, runs = held >= high, end = runs ? LONG : held, kN = N * 100 * s / R / 1e3;
+      S = { h, pinned, s, held, runs, end };
+      say('hollow', `${h}\u00a0mm, radius ${(R / 1e3).toFixed(R < 1e4 ? 1 : 0)}\u00a0m`); say('strain', (eps * 100).toFixed(2) + '%'); say('freed', freed + ' mm');
+      $('curve-verdict').innerHTML = pinned ? `<b>The idea to test.</b> Stitched every ${len(s)} before anything lets go, a loose patch cannot reach the ${len(low)} it needs. The drawing shows one loose bay. If that bay let go, each stitch would hold ${kN < .1 ? 'under 0.1' : kN.toFixed(1)}&nbsp;kN on a strip 100&nbsp;mm wide. No test has shown this works.`
+        : runs ? `<b>It unzips.</b> In theory a patch past ${len(high)} peels the rest by itself, with no more load.` : held > low ? `<b>It could go either way.</b> Weak concrete could let it run from ${len(low)}, middling concrete from ${len(high)}.` : `<b>It stays put, in theory.</b> The patch would have to reach ${len(low)} in weak concrete, or ${len(high)} in middling concrete.` + (high < 1190 ? ' Move the last slider there to see it run.' : '');
+      canvas.setAttribute('aria-label', `A carbon strip under a concrete soffit ${h} mm hollow. ${runs ? 'The strip has peeled off and hangs straight.' : 'A patch about ' + Math.round(held) + ' mm long is loose in the middle' + (pinned ? ', between rows of stitches.' : '.')}`);
+    };
+    let wake = () => {};
+    if (st) wake = live(canvas, (dt, dirty) => {
+      if (open === null || calm.matches || open > S.end) { open = S.end; speed = 0; } else if (open < S.end) { if (S.runs) { open = Math.max(open, S.held); speed += dt * 5200; open = Math.min(S.end, open + speed * dt); } else open = S.end; } else speed = 0;
+      const moving = open < S.end; if (!moving && !dirty) return;
+      const U = 1 / 500, half = LONG / 2 * U, rise = .30 + .85 * ((S.h - 2) / 48) ** .6, n = 120, x = i => -half + 2 * half * i / n, f = X => rise * (1 - X * X / half / half), p = open / 2 * U, first = S.held / 2 * U;
+      $('curve-scale').textContent = `3 m of soffit, cut through the strip and drawn ${(rise / (S.h * 9 * U)).toFixed(1)} times deeper than it is. Drag to turn it.`;
+      const low = [], top = [], strip = []; for (let i = 0; i <= n; i++) { const X = x(i); low.push([X, f(X)]); top.push([X, rise + .62]); }
+      const xs = [...new Set([...Array(n + 1).keys()].map(x).concat([-p, p]).map(v => +v.toFixed(5)))].sort((a, b) => a - b); for (const X of xs) strip.push([X, Math.abs(X) <= p ? f(p) : f(X)]);
+      const face = GLX.offset(strip, -.045);
+      st.begin(); loft.clear().add(low, top, -1.15, 1, 'concrete').add(face, strip, -.62, .985, 'carbon', i => { const a = Math.abs(xs[i]); return a > p + 1e-4 ? 0 : S.runs && a > first ? 1 : .55; });
+      if (S.pinned) for (let k = .5; k * S.s * U < half - .02 && k < 60; k++) for (const e of [-1, 1]) { const X = e * k * S.s * U, y = f(X), w = .016; for (const z of [1.0, .2, -.45]) loft.add([[X - w, y - .06], [X + w, y - .06]], [[X - w, y + (z === 1 ? .34 : .02)], [X + w, y + (z === 1 ? .34 : .02)]], z - (z === 1 ? .03 : .05), z + (z === 1 ? .008 : .05), 'blue'); }
+      const tall = st.asp < 1.25, d = tall ? 11 / st.asp : 8.2, c = [0, rise * .5 + .1, 0], cp = Math.cos(view.pitch);
+      st.camera([c[0] + d * cp * Math.sin(view.yaw), c[1] + d * Math.sin(view.pitch), d * cp * Math.cos(view.yaw)], c, .60); loft.draw(1);
+      return moving ? false : undefined;
+    });
+    const change = () => { read(); wake(); };
+    $('curve-form').addEventListener('input', change); $('curve-form').addEventListener('submit', e => e.preventDefault()); if (st) turnable(canvas, view, wake); change();
+  });
+
+  /* ---------- corners ---------- */
+  guard('corner', () => {
+    const canvas = $('c-corner'), PLY = 158.984, HOLD = 152.2, view = { yaw: .66, pitch: -.36, lo: -1.1, hi: .5 };
+    let st, loft, mode = 'build'; try { st = new GLX.Stage(canvas); loft = new GLX.Loft(st); } catch (e) { noGL(canvas); }
+    const MODES = { outer: [['sharp', 'Leave it square'], ['chamfer', 'Chamfer it'], ['round', 'Round the chamfer'], ['build', 'Build it out'], ['tie', 'Tie behind it']], inner: [['peel', 'Just turn it'], ['fill', 'Fill it'], ['pin', 'Pin it']] };
+    const S = t => t * t * (3 - 2 * t), arc = (cx, cy, r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; });
+    const run = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]);
+    let wake = () => {};
+    if (st) wake = live(canvas, (dt, dirty) => {
+      if (!dirty) return; const r = $('nose').value / 100, t = .012 + .014 * $('plies').value, H = 2.1, F = .97, B = -1.05; st.begin(); loft.clear();
+      const outer = MODES.outer.some(m => m[0] === mode);
+      if (outer) {
+        const cut = mode === 'round' ? r : .012, leg = CF.chamferLeg(r), prof = mode === 'chamfer' ? [...run([0, H], [0, leg], 8), ...run([0, leg], [-leg, 0], 8).slice(1), ...run([-leg, 0], [-H, 0], 8).slice(1)] : [...run([0, H], [0, cut], 6), ...arc(-cut, cut, cut, 0, -Math.PI / 2, 24).slice(1), ...run([-cut, 0], [-H, 0], 6).slice(1)];
+        loft.add(prof, prof.map(([, y]) => [-H, Math.max(y, 0)]), -1.5, 1, 'concrete');
+        loft.disc(-.5, .5, .1, .9, 1.012, 'steel');
+        if (mode === 'sharp') loft.sheet(prof, t, B, F, 'carbon', i => Math.max(0, 1 - Math.hypot(prof[i][0], prof[i][1]) / .28));
+        if (mode === 'round') loft.sheet(prof, t, B, F, 'carbon');
+        if (mode === 'chamfer') { const q = [.03, .09]; for (let d of [...q].reverse()) { prof.splice(prof.findIndex(p => p[0] === 0 && p[1] <= leg + 1e-9), 0, [0, leg + d]); } const near = p => Math.min(Math.hypot(p[0], p[1] - leg), Math.hypot(p[0] + leg, p[1])); loft.sheet(prof, t, B, F, 'carbon', i => Math.max(0, 1 - near(prof[i]) / .14)); }
+        if (mode === 'build') { const k = (r - .05) / Math.SQRT2, c = r - k, L = Math.min(H - k - .1, Math.max(.25, 6 * c)), P = [...run([0, H], [0, k + L], 4), ...Array.from({ length: 20 }, (_, i) => [c * S((i + 1) / 20), k + L * (1 - (i + 1) / 20)]), ...arc(-k, k, r, 0, -Math.PI / 2, 30).slice(1), ...Array.from({ length: 20 }, (_, i) => [-k - L * (i + 1) / 20, -c * S(1 - (i + 1) / 20)]), ...run([-k - L, 0], [-H, 0], 4).slice(1)];
+          loft.add(P, P.map(([x, y]) => [Math.min(x, 0), Math.max(y, 0)]), B - .12, F + .015, 'blue'); loft.sheet(P, t, B, F, 'carbon'); }
+        if (mode === 'tie') { const m = 1.32, w = .035; loft.sheet(run([0, H], [0, .14], 6), t, B, F, 'carbon'); loft.sheet(run([-.14, 0], [-H, 0], 6), t, B, F, 'carbon');
+          const q = w / Math.SQRT2; loft.add([[t + .02 - q, m + t + .02 + q], [-m - t - .02 - q, -t - .02 + q]], [[t + .02 + q, m + t + .02 - q], [-m - t - .02 + q, -t - .02 - q]], .93, 1.014, 'blue');
+          for (const z of [.78, .1, -.58]) { loft.sheet(run([t, m + .42], [t, m - .42], 2), .022, z - .15, z + .19, 'blue'); loft.sheet(run([-m + .42, -t], [-m - .42, -t], 2), .022, z - .15, z + .19, 'blue'); } }
+      } else {
+        const W = 1.75, a = 1.05; loft.add([[-.8, -W], [-.8, .75]], [[0, -W], [0, .75]], -1.5, 1, 'concrete').add([[0, 0], [W, 0]], [[0, .75], [W, .75]], -1.5, 1, 'concrete');
+        const k = mode === 'fill' ? Math.max(.12, 1.2 * r) : .012, path = [...run([0, -W], [0, -k], 8), ...arc(k, -k, k, Math.PI, Math.PI / 2, 24).slice(1), ...run([k, 0], [W, 0], 8).slice(1)];
+        if (mode === 'peel') { const P = [...run([0, -W], [0, -a], 6), ...run([0, -a], [a, 0], 16).slice(1), ...run([a, 0], [W, 0], 6).slice(1)]; loft.sheet(P, -t, B, F, 'carbon', i => P[i][0] > .001 && P[i][1] < -.001 ? .95 : 0); }
+        else { loft.sheet(path, -t, B, F, 'carbon'); if (mode === 'fill') loft.add(path, path.map(() => [0, 0]), B - .12, F + .015, 'blue'); }
+        const q = .026; if (mode === 'pin') { loft.add([[.05 - q, -.05 - q], [-.8 - q, .8 - q]], [[.05 + q, -.05 + q], [-.8 + q, .8 + q]], .93, 1.014, 'blue'); for (const z of [.72, .1, -.55]) loft.add(arc(.02, -.02, .13, Math.PI, 1.5 * Math.PI, 8).map(p => [p[0] * .1, p[1]]), arc(.02, -.02, .13, Math.PI, 1.5 * Math.PI, 8).map(p => [-p[1], -p[0] * .1]), z - .1, z + .1, 'blue'); }
+        if (mode === 'fill') { loft.add([[1.45 - q, -.09], [1.45 - q, .5]], [[1.45 + q, -.09], [1.45 + q, .5]], .93, 1.014, 'blue'); for (const z of [.72, .1, -.55]) loft.sheet(run([1.62, -t], [1.28, -t], 2), .03, z - .13, z + .13, 'blue'); }
+      }
+      const c = outer ? [-.70, .86, -.1] : [.40, -.45, -.1], d = (outer ? 7.2 : 7.4) / Math.min(1, st.asp * .92), cp = Math.cos(view.pitch);
+      st.camera([c[0] + d * cp * Math.sin(view.yaw), c[1] + d * Math.sin(view.pitch), d * cp * Math.cos(view.yaw)], c, .5); loft.draw(1);
+    });
+    const show = () => {
+      $('nose').disabled = !['chamfer', 'round', 'build', 'fill'].includes(mode);
+      const r = +$('nose').value, n = +$('plies').value, T = n * PLY, leg = CF.chamferLeg(r), f1 = v => v.toFixed(v < 9.95 ? 1 : 0), push = d => CF.turnPush(T, d).toFixed(0), p = f1(T / r);
+      const hot = T / r > 20 ? ' That is close to or past what ordinary concrete or mortar can bear. Use fewer plies or a bigger radius.' : ''; say('nose', mode === 'chamfer' ? `none, ${f1(leg)}\u00a0mm legs` : mode === 'round' ? `${r}\u00a0mm, from ${f1(leg)}\u00a0mm legs` : $('nose').disabled ? 'not used' : r + '\u00a0mm'); say('plies', String(n)); for (const g in MODES) [...$(g).children].forEach((b, i) => b.setAttribute('aria-pressed', String(MODES[g][i][0] === mode)));
+      $('corner-verdict').innerHTML = {
+        sharp: `<b>Do not.</b> The whole push, ${push(90)} kN per meter of corner, lands on one line. Over a sharp aluminum edge, strips kept about a third of their strength.`,
+        chamfer: `<b>Two edges instead of one.</b> Each still takes ${push(45)} kN per meter, on a line. Michigan’s guide says a chamfer is no substitute for a rounded corner.`,
+        round: `<b>Take ${f1(CF.edgeGrind(r))} mm off each edge.</b> A chamfer with ${f1(leg)} mm legs becomes a ${r} mm radius, pressing at ${p} MPa. Cutting that radius from a square corner bites ${f1(CF.cutBack(r))} mm.${hot}`,
+        build: `<b>Add ${f1(CF.standOff(r, 5))} mm, cut nothing.</b> That gives a ${r} mm radius with a 5 mm tip, pressing at ${p} MPa. Grinding the same radius would bite ${f1(CF.cutBack(r))} mm toward the bar. Not proven on a beam.${hot}`,
+        tie: `<b>Only an idea.</b> The sheet stops on each face and a carbon rope runs behind the bar. At 150 mm apart each rope carries ${f1(T * .15)} kN${n > 1 ? ', too much for a 28 mm² rope bent at the hole mouth' : ''}. It means a lot of drilling.`,
+        peel: `<b>It peels.</b> The sheet pulls off the corner with ${push(90)} kN per meter, and a bigger radius does not reduce that.`,
+        fill: `<b>Fill it, and anchor it too.</b> Alone this fails: the fill gets pulled at ${p} MPa, and the skin of ordinary concrete is only good for about 1.5. In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11243653/">one bench series</a>, one specimen of each and a gentler 55° turn, fill alone gained 11%, and fill with spikes at the end of the sheet 53%.`,
+        pin: `<b>Pin it through the web.</b> Spikes at the corner gained 36% in a bench series with a 55° turn. Here they must hold ${push(90)} kN per meter. Anchors that stop 152 mm deep would tear out a row of concrete at about ${HOLD.toFixed(0)} kN per meter, so these have to go right through.`
+      }[mode];
+      canvas.setAttribute('aria-label', 'Cut through a concrete corner. ' + { sharp: 'Carbon bends over a square outside edge, marked red.', chamfer: 'Carbon bends over the two edges of a chamfer, marked red.', round: 'Carbon runs over a rounded outside corner.', build: 'Carbon runs over a rounded nose added outside a square corner.', tie: 'The sheet stops short of the corner on each face, and a rope runs behind the corner bar.', peel: 'Carbon has pulled away across an inside corner.', fill: 'Carbon runs over a filled inside corner, with spikes at the end of the sheet.', pin: 'Carbon is held into an inside corner by spikes.' }[mode]);
+    };
+    for (const g in MODES) { $(g).innerHTML = MODES[g].map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join(''); $(g).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mode = b.dataset.k; show(); wake(); } }); }
+    $('corner-form').addEventListener('input', () => { show(); wake(); }); $('corner-form').addEventListener('submit', e => e.preventDefault()); if (st) turnable(canvas, view, wake); show(); cornerMode = k => { if (k && [...MODES.outer, ...MODES.inner].some(m => m[0] === k)) { mode = k; show(); wake(); } return mode; };
+  });
+
+  /* ---------- share of strength against corner radius, published tests ---------- */
+  guard('radius', () => {
+    const X = [0, 6.35, 12.7, 19.05, 25.4, 38.1, 50.8], Y = [['1 ply', '#3f74ff', [35, 42.1, 49.4, 54, 56.2, 57.9, 69.4]], ['2 plies', '#1fa89a', [32.2, 52.5, 52.4, 67.5, 64.1, 71.5, 68.8]]], T = [['Teng, sides unbonded', 88.7], ['Teng, bonded', 71.3]];
+    const draw = () => { const svg = $('radius-plot'), w = svg.clientWidth, h = 250, l = 46, r = 12, t = 14, b = 44; if (!w) return; const x = v => l + v / 54 * (w - l - r), y = v => h - b - v / 100 * (h - t - b); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const lab = (X, Y, s, a) => `<text x="${X}" y="${Y}" text-anchor="${a || 'start'}" fill="var(--ink)" stroke="var(--bg)" stroke-width="4" paint-order="stroke" font-size="14">${s}</text>`;
+      svg.innerHTML = [0, 25, 50, 75, 100].map(v => `<path d="M${l} ${y(v)}H${w - r}" stroke="var(--line)"/><text x="${l - 7}" y="${y(v) + 5}" text-anchor="end" fill="var(--dim)" font-size="14">${v}${v === 100 ? '%' : ''}</text>`).join('') + [0, 13, 25, 38, 50].map(v => `<text x="${x(v)}" y="${h - b + 20}" text-anchor="middle" fill="var(--dim)" font-size="14">${v}</text>`).join('') + `<text x="${w - r}" y="${h - 4}" text-anchor="end" fill="var(--dim)" font-size="14">corner radius, mm</text>` +
+        Y.map(([n, c, v]) => `<path d="M${v.map((q, i) => x(X[i]).toFixed(1) + ' ' + y(q).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="2"/>` + v.map((q, i) => `<circle cx="${x(X[i])}" cy="${y(q)}" r="4.5" fill="${c}" stroke="var(--bg)" stroke-width="2"><title>${n}, ${X[i]} mm: ${q}%</title></circle>`).join('')).join('') +
+        T.map(([n, v]) => `<path d="M${x(25)} ${y(v) - 7}l7 7l-7 7l-7 -7z" fill="#f1f3f5" stroke="var(--bg)" stroke-width="2"><title>${n}: ${v}%</title></path>`).join('') +
+        lab(x(25) + 12, y(88.7) + 5, 'Teng, unbonded sides') + lab(x(25) - 11, y(71.3) - 6, 'Teng, bonded', 'end') + lab(x(38.1), y(57.9) + 20, 'Yang, 1 ply', 'middle') + lab(x(38.1) + 4, y(71.5) - 9, 'Yang, 2 plies'); };
+    new ResizeObserver(draw).observe($('radius-plot')); draw();
+  });
+
+  /* ---------- a girder with cut strands ---------- */
+  guard('girder', () => {
+    const canvas = $('c-girder'), G = CF.GIRDER, view = { yaw: .52, pitch: -.26, lo: -.9, hi: .5 }; let st, loft, wake = () => {};
+    try { st = new GLX.Stage(canvas); st.bg = [9, 9, 9]; loft = new GLX.Loft(st); } catch (e) { noGL(canvas); }
+    /* AASHTO Type II in inches: height, half width. Strand rows: height, count */
+    const W = [[0, 9], [6, 9], [12, 3], [27, 3], [30, 6], [36, 6]], ROWS = [[2, 8], [4, 4], [16, 2], [34, 2]], u = v => v / 13, Y0 = -19;
+    if (st) wake = live(canvas, (dt, dirty) => {
+      if (!dirty) return; const lost = +$('lost').value, n = +$('layers').value, side = s => W.map(([y, x]) => [u(s * x), u(y + Y0)]); st.begin(); loft.clear();
+      loft.add(side(-1), side(1), -7, 1, 'concrete').add([[u(-21), u(36 + Y0)], [u(21), u(36 + Y0)]], [[u(-21), u(43.5 + Y0)], [u(21), u(43.5 + Y0)]], -7, .8, 'concrete');
+      ROWS.forEach(([y, c]) => { for (let i = 0; i < c; i++) { const x = c === 2 ? (i ? 1.4 : -1.4) : (i - (c - 1) / 2) * 2, cut = y === 2 && (i % 2 ? c - 1 - (i - 1) / 2 : i / 2) < lost; loft.disc(u(x), u(y + Y0), u(cut ? .58 : .46), .9, 1.02, cut ? 'red' : 'steel'); } });
+      for (let k = 0; k < n; k++) { const y = u(Y0) - .004 - k * .042; loft.add([[u(-8), y - .042], [u(8), y - .042]], [[u(-8), y], [u(8), y]], -6.9, .96 - k * .13, 'carbon'); }
+      if (n) for (let z = .35; z > -6.8; z -= 1.15) { const y = u(Y0) - .02 - n * .042, x = u(9) + .012, P = [[-u(3) - .012, u(12.2 + Y0)], [-x, u(6.1 + Y0)], [-x, y], [x, y], [x, u(6.1 + Y0)], [u(3) + .012, u(12.2 + Y0)]]; loft.sheet(P, -.03, z - .36, z, 'carbon'); }
+      const d = 7.9 / Math.min(1, st.asp * .8), c = [.12, .16, -.6], cp = Math.cos(view.pitch); st.camera([c[0] + d * cp * Math.sin(view.yaw), c[1] + d * Math.sin(view.pitch), c[2] + d * cp * Math.cos(view.yaw)], c, .56); loft.draw(1);
+    });
+    const show = () => {
+      const cut = +$('lost').value, n = +$('layers').value, need = G.need, whole = G.loose[0][0], bare = G.loose[cut][0], now = G.loose[cut][n], held = G.held[cut][n], one = G.loose[cut][1], pct = v => (100 * v / need).toFixed(0) + '%', tone = v => v < need ? 'r' : '';
+      say('lost', `${cut} of 16`); say('layers', n === 0 ? 'none' : String(n));
+      const rows = [['Undamaged, no carbon', whole, pct(whole), 'k']].concat(cut ? [[`${cut} cut, no carbon`, bare, pct(bare), tone(bare) || 'k']] : [], n ? [['With carbon that lets go', now, pct(now), tone(now)], ['With carbon held until it breaks', held, pct(held), 'g']] : []);
+      bars('moment', rows, G.held[0][6]);
+      const strict = bare < G.several, easy = bare < G.one;
+      $('girder-verdict').innerHTML = (easy ? '<b>Do not rely on carbon.</b> If it burned or came off, this girder would fail even the easier check made for that.' : (now >= need ? '<b>Meets its design load.</b>' : '<b>Short of its design load.</b>') +
+        (n > 1 && now < one ? ` ${n === 2 ? 'The second layer' : 'Going past one layer'} made it worse.` : '') + (n && now < need && held >= need ? ' Held down until it broke, the same carbon would pass.' : '') + (strict && !easy ? ' If more than one girder in the span was hit, do not rely on carbon: without it, this one fails the check made for fire or lost bond.' : '')) + (n > 3 ? ` ${n} wet layers is over Florida’s limit of three.` : '');
+      canvas.setAttribute('aria-label', `Cut through a prestressed girder. ${cut} of 16 strands are cut. ${n ? n + (n === 1 ? ' layer' : ' layers') + ' of carbon under the bottom flange, with wraps.' : 'No carbon.'}`);
+    };
+    $('girder-form').addEventListener('input', () => { show(); wake(); }); $('girder-form').addEventListener('submit', e => e.preventDefault()); if (st) turnable(canvas, view, wake); show();
+  });
+
+  /* ---------- squeezing a crack shut ---------- */
+  guard('crack', () => {
+    const TOP = 115, LOW = 70, WIDE = 400, LIMIT = 100, show = () => {
+      const svg = $('crack-plot'), a = +$('half').value, p = +$('squeeze').value, K = CF.crackK(TOP, LOW, p, a, WIDE), need = CF.needSqueeze(TOP, LOW, a, WIDE, LIMIT), w = svg.clientWidth, h = 260, l = 42, r = 12, t = 16, b = 44, x = v => l + v / 100 * (w - l - r), y = v => h - b - v / 130 * (h - t - b);
+      say('half', a + ' mm'); say('squeeze', p + ' MPa');
+      $('crack-verdict').innerHTML = p >= need ? `<b>It stops, on paper.</b> A crack this long needs ${Math.ceil(need)} MPa.` : `<b>It grows.</b> The stress intensity swings by ${K.toFixed(0)}, against a limit of ${LIMIT}. It needs ${Math.ceil(need)} MPa of squeeze${p <= LOW ? '. Below 70 MPa the squeeze only cancels dead load, and this count gives it no credit' : ''}.`;
+      $('crack-verdict').innerHTML += ` If the clamps slipped, the steel left beside the crack would carry ${(TOP * WIDE / (WIDE - 2 * a)).toFixed(0)} MPa.`;
+      if (!w) return; const P = []; for (let v = 3; v <= 100; v += 1) P.push(x(v).toFixed(1) + ' ' + y(CF.needSqueeze(TOP, LOW, v, WIDE, LIMIT)).toFixed(1));
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = [0, 50, 100].map(v => `<path d="M${l} ${y(v)}H${w - r}" stroke="var(--line)"/><text x="${l - 8}" y="${y(v) + 5}" text-anchor="end" fill="var(--dim)" font-size="14">${v}</text>`).join('') + [0, 25, 50, 75, 100].map(v => `<text x="${x(v)}" y="${h - b + 20}" text-anchor="${v === 100 ? 'end' : 'middle'}" fill="var(--dim)" font-size="14">${v}</text>`).join('') +
+        `<path d="M${P.join('L')}L${x(100)} ${y(130)}H${x(3)}Z" fill="var(--mark)" fill-opacity=".10"/><path d="M${P.join('L')}" fill="none" stroke="var(--mark)" stroke-width="2.5"/><path d="M${l} ${y(TOP)}H${w - r}" stroke="var(--ink)" stroke-dasharray="6 5" stroke-width="1.5"/><text x="${w - r}" y="${y(TOP) - 5}" text-anchor="end" fill="var(--ink)" font-size="14">ceiling, 115 MPa</text><text x="${x(50)}" y="${y(22)}" text-anchor="middle" fill="var(--dim)" font-size="14">below the line it grows</text><text x="0" y="12" fill="var(--dim)" font-size="14">squeeze, MPa</text><text x="${w - r}" y="${h - 4}" text-anchor="end" fill="var(--dim)" font-size="14">half length of crack, mm</text>` +
+        `<circle cx="${x(a)}" cy="${y(p)}" r="8" fill="${p >= need ? 'var(--mark)' : 'var(--bad)'}" stroke="var(--bg)" stroke-width="2.5"/>`;
+    };
+    $('crack-form').addEventListener('input', show); $('crack-form').addEventListener('submit', e => e.preventDefault()); new ResizeObserver(show).observe($('crack-plot')); show();
+  });
+  bars('thin', [['50 mm wide, 1.4 mm thick', 282.8, '283 mm', 'k'], ['100 mm wide, 0.7 mm thick', 400, '400 mm'], ['200 mm wide, 0.35 mm thick', 565.7, '566 mm']], 600);
+  bars('cold', [['165 GPa plate, always in tension', 8.16, '8%', 'k'], ['165 GPa plate, load that reverses', 18.3, '18%'], ['440 GPa plate, always in tension', 21.75, '22%', 'k'], ['440 GPa plate, load that reverses', 48.79, '49%', 'r']], 100);
+
   /* ---------- impedance arcs ---------- */
   guard('cole', () => {
     const S = [['Wet', '#1fa89a', { Rinf: 11.9, R0: 310, tau: 3.2e-6, alpha: .72 }], ['Bonded', '#3f74ff', { Rinf: 12, R0: 420, tau: 1.5e-6, alpha: .75 }], ['Debonded', '#ff5a36', { Rinf: 12.1, R0: 890, tau: 1.1e-6, alpha: .68 }]];
@@ -214,12 +360,15 @@
     ['Bare carbon dowels in the end anchor', 'They shear at the crack, at an assumed strength.', '128 kN against 27 kN', `Switched to 8 mm steel bolts. ${PR('cfrp-truss', 8, 'Pull request 8')}`],
     ['Sixteen steel dowels, no sleeves', 'The first row takes far more than its share.', '1.70 against 1.02 times average', `Stiffness is assumed. Test first. ${PR('cfrp-truss', 13, 'Pull request 13')}`],
     ['Strengthened beam, worked example', 'Strong enough, but the concrete is overstressed in everyday service.', '3.38 ksi against 2.40', `Recorded as a failed design. ${PR('cfrp-strengthening', 25, 'Pull request 25')}`],
-    ['Vaulted floor collar', 'Punching shear when one bay is loaded and the next is empty.', '107% of capacity', `Needs a wider capital. Not designed. ${PR('funi-floors', 0)}`],
+    ['Vaulted floor collar', 'Punching shear when one bay is loaded and the next is empty.', '112% of capacity', `Needs a wider capital. Not designed. ${PR('funi-floors', 16, 'Pull request 16')}`],
     ['Data hall roof', 'The carbon and memory-steel tie lets the arch move too much under live load.', 'span/187 against span/360', `A stiffer tie would fix it. ${PR('funi-frame', 5, 'Pull request 5')}`],
+    ['Our formula for strain lost on a hollow curve', 'Fitted to one set of tests, it missed most of the others.', 'at 50 mm per meter, 0.31 of flat strain against 0.79 in the testers’ own computer model', `Dropped. The critical length behind it stands as theory only. ${PR('cfrp-strengthening', 26, 'Pull request 26')}`],
     ['Duct reed on piezo film alone', 'Too little power to run a sensor.', '0.048 mW against 0.080', `Magnet and coil added. ${PR('venturi-collars', 0)}`]
   ].map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('');
   $('tests').innerHTML = [
     ['Pull ten single dowels', 'Bonded 8 mm steel bolts at 45°, load against slip, one at a time.', 'It gives the stiffness and, more important, the scatter. The twenty-dowel anchor allows ±10% with everything else at its worst. If real dowels differ by much more, that design is dead.'],
+    ['Pull a strip over a rounded chamfer', 'Two concrete blocks, one strip around both. A plain chamfer, the same chamfer ground to a curve, and a mortar nose on a square corner. Five of each.', 'If the ground chamfer is no stronger than the plain one, forget the 2.8 mm. If the nose splits or its foot lifts at 0.4% strain, forget the nose.'],
+    ['Plant loose patches on a hollow block', 'A plate 50 mm wide and 1.4 mm thick, held at 20 kN over a 3 m radius while the glue sets, with patches of 60, 120 and 240 mm left unbonded.', 'The long one should run at once and the short one should hold. If length makes no difference, our curve theory is wrong. Keep people clear: a tight strip can whip.'],
     ['Fold two small blocks by hand', 'Eight cells of 125 mm each, two each way, with 24 cables that do not stretch. One block has pins, the other ball joints.', 'With pins it should not fold until four of the cables are let out. With ball joints it should give way by turning when pushed, and reach the packed state if guided through the 60° turn. If the pinned block folds with every cable tight, or the guided one jams, our geometry misses something.'],
     ['Crush short K13D2U tubes', 'Lengths of about 52 mm, end-potted, strain-gauged for bending.', 'Every strut in the mast rests on an assumed compressive strength of 350 MPa. A lower number resizes the whole boom.'],
     ['Shake a joint', 'One collar joint, load cycled through zero, slop measured in microns.', 'The mast stiffness assumes perfect joints. In deployable booms the joints usually decide.'],
@@ -227,15 +376,15 @@
     ['Put a reed in a duct', 'One M55J reed, a laser on the tip, air from 1 to 6 m/s.', 'Power goes with amplitude squared. We assumed the tip reaches a 4 mm stop. At half that, the power drops to a quarter.']
   ].map(([t, a, b]) => `<li><h3>${t}</h3><p class="k">${a}</p><p>${b}</p></li>`).join('');
   $('projects').innerHTML = [
-    ['cfrp-masts', 'Folding lattice masts and booms'], ['cfrp-truss', 'Truss-anchored strengthening kits for concrete'], ['cfrp-strengthening', 'Beam strengthening to ACI 440, with proofs over tolerance boxes'],
+    ['cfrp-masts', 'Folding lattice masts and booms'], ['cfrp-truss', 'Truss-anchored strengthening kits for concrete'], ['cfrp-strengthening', 'Beam strengthening to ACI 440, with studies on curves, corners and bridges'],
     ['fibral-rigidity', 'How to grade bars in a carbon lattice for stiffness'], ['composite-laminate-clt-tsai-wu-certs', 'Laminate theory in exact fractions'], ['impedence-analyzers', 'Electrical checks on bondlines'],
     ['funi-floors', 'Thin vaulted floors'], ['funi-frame', 'Data hall walls, roof and rack seats'], ['venturi-collars', 'Sensor power from duct airflow']
   ].map(([n, t]) => `<li><a href="https://github.com/aska-physical/${n}">${n.replace(/-/g, '-<wbr>')}</a><p>${t}</p></li>`).join('');
 
   /* On claude.ai a new version reloads the page: put the reader's settings back. */
   guard('state', () => {
-    const ids = ['fold-s', 'fold-balls', 'r-turn', 'r-direct', 'd16', 'd18', 'd20', 'kd', 'sleeves', 'extra', 'scatter', 'radius', 'hz'], hot = window.claude?.hot; if (!hot) return;
-    hot.snapshot?.(() => ({ v: ids.map(i => { const e = $(i); return e.type === 'range' ? e.value : e.checked; }), stack: lam.stack }));
-    hot.ready?.(d => { if (!d?.v) return; ids.forEach((i, n) => { const e = $(i); if (e.type === 'range') e.value = d.v[n]; else e.checked = d.v[n]; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (Array.isArray(d.stack)) lam.set?.(d.stack); });
+    const ids = ['fold-s', 'fold-balls', 'r-turn', 'r-direct', 'd16', 'd18', 'd20', 'kd', 'sleeves', 'extra', 'scatter', 'radius', 'hz', 'hollow', 's-one', 's-two', 's-plate', 'strain', 'freed', 'stitch', 'nose', 'plies', 'lost', 'layers', 'half', 'squeeze'], hot = window.claude?.hot; if (!hot) return;
+    hot.snapshot?.(() => ({ v: ids.map(i => { const e = $(i); return e.type === 'range' ? e.value : e.checked; }), stack: lam.stack, corner: cornerMode() }));
+    hot.ready?.(d => { if (!d?.v) return; ids.forEach((i, n) => { const e = $(i); if (d.v[n] === undefined) return; if (e.type === 'range') e.value = d.v[n]; else e.checked = d.v[n]; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (Array.isArray(d.stack)) lam.set?.(d.stack); if (d.corner) cornerMode(d.corner); });
   });
 }

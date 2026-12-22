@@ -1,6 +1,6 @@
 # cf-world
 
-One page showing the carbon fiber work at ASKA Physical. Five calculations run live in the browser: the fold, the dowel anchor, the warping laminate, the tolerance box and the impedance arcs. The rest are printed results, including the designs that fail.
+One page showing the carbon fiber work at ASKA Physical. Nine calculations run live in the browser: the fold, the dowel anchor, the warping laminate, the tolerance box, the impedance arcs, the hollow curve, the square corner, the damaged girder and the cracked flange. The rest are printed results, including the designs that fail.
 
 **Nothing here has been built or load tested. Research calculations, not for construction.**
 
@@ -28,6 +28,7 @@ It also works on GitHub Pages: in the repository settings, set Pages to deploy f
 - [`data/claims.json`](data/claims.json) lists each claim in the source repositories, its status, its commit and its limits.
 - [`data/check_ledger.py`](data/check_ledger.py) replays the hand calculations made for the ledger.
 - [`data/page.json`](data/page.json) links each fixed figure on the page to a claim or certificate.
+- [`data/strengthening.json`](data/strengthening.json) holds the results behind the curves, corners and bridges sections. [`data/snapshot.py`](data/snapshot.py) copies them from the studies in `cfrp-strengthening`.
 - [`js/models.js`](js/models.js) computes everything that moves with a slider.
 
 Where an open pull request corrects a number on a repository's main branch, the page uses the correction.

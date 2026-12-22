@@ -25,6 +25,7 @@ canvas,svg{display:block;width:100%}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo article{max-width:68ch}
 .cols article{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px;align-content:start}
 .split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px clamp(28px,4.5vw,72px);align-items:start}
+.wideleft canvas{height:clamp(300px,36vw,520px);touch-action:pan-y;cursor:grab}.wideleft .btns button[aria-pressed=true]{color:#101113}input[type=range]:disabled{opacity:.35;cursor:default}
 .even{grid-template-columns:repeat(2,minmax(0,1fr))}
 .even>div{display:grid;gap:14px;align-content:start}.even .small+h3{margin-top:22px}
 
@@ -80,6 +81,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .bars i{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--mark);min-width:2px}
 .bars i.k{background:#8b939e}
 .bars i.r{background:var(--bad)}
+.bars i.g{background:repeating-linear-gradient(135deg,var(--mark) 0 3px,transparent 3px 8px)}
 .tall i{height:26px}.tall .l b{font-size:22px;font-weight:800}
 
 .spec{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding-top:18px;display:grid;gap:18px}
@@ -132,6 +134,7 @@ svg text{font-family:Archivo,Arial,sans-serif}
 table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
 th{text-align:left;font-size:14px;color:var(--dim);font-weight:600;padding:0 20px 10px 0}
 td{border-top:1px solid var(--line);padding:16px 20px 16px 0;vertical-align:top}
+.plain td:nth-child(3){color:inherit;font-weight:400;width:46%;font-variant-numeric:normal}.plain td:nth-child(3) a{white-space:normal}.gap{margin:clamp(36px,5vw,64px) 0 18px}.crackrow{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line);padding-top:24px}sup{font-size:.7em;line-height:0}
 td:first-child{font-weight:700;width:21%}td:nth-child(3){color:var(--bad);font-weight:700;width:20%;font-variant-numeric:tabular-nums}td:nth-child(4){width:27%}td a{white-space:nowrap}
 
 .tests{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,4.5vw,72px)}
